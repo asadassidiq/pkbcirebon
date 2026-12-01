@@ -177,6 +177,7 @@
 <script>
 import { SET_BREADCRUMB } from "@/core/services/store/breadcrumbs.module";
 import { mapState, mapActions } from "vuex";
+import Swal from "sweetalert2";
 export default {
     data() {
         return {
