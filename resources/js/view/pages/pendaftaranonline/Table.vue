@@ -271,7 +271,7 @@ export default {
         },
     },
     methods: {
-        ...mapActions("pendaftaranonline", ["getPendaftaranOnlines", "removePendaftaran"]),
+        ...mapActions("pendaftaranonline", ["getPendaftaranOnlines", "removePendaftaranOnline"]),
         deletePendaftaran(id) {
             Swal.fire({
                 title: "Hapus Pendaftaran?",
@@ -283,13 +283,13 @@ export default {
                 confirmButtonText: "Iya, hapus ini!",
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.removePendaftaran(id).then(() => {
+                    this.removePendaftaranOnline(id).then(() => {
                         Swal.fire(
                             "Deleted!",
                             "Pendaftaran sudah terhapus.",
                             "success",
                         );
-                        this.getPendaftarans();
+                        this.getPendaftaranOnlines();
                     });
                 }
             });
