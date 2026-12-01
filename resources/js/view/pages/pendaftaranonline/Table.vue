@@ -56,7 +56,7 @@
                             </thead>
                             <tbody>
                                 <tr v-for="pendaftaran, index in pendaftaranonline.pendaftaranonlines.data" :key="pendaftaran.uuid">
-                                    <td>{{ index + 1 }}</td>
+                                    <td>{{ pendaftaran.noantrian }}</td>
                                     <td>{{ pendaftaran.jenis_uji }}</td>
                                     <td>{{ pendaftaran.nouji }}</td>
                                     <td>{{ pendaftaran.noregistrasikendaraan }}</td>

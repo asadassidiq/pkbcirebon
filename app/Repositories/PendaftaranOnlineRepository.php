@@ -33,7 +33,8 @@ class PendaftaranOnlineRepository
     {
 
         $data = $this->modelOnline
-            ->select('bookings.uuid','bookings.pendaftaran_uuid','bookings.kode_booking','bookings.tanggal', 'bookings.nomor_uji as nouji', 'bookings.nomor_polisi as noregistrasikendaraan','bookings.jenis_uji', 'bookings.status')
+            ->select('bookings.uuid','pendaftarans.noantrian','bookings.pendaftaran_uuid','bookings.kode_booking','bookings.tanggal', 'bookings.nomor_uji as nouji', 'bookings.nomor_polisi as noregistrasikendaraan','bookings.jenis_uji', 'bookings.status')
+            ->leftJoin('pendaftarans', 'bookings.pendaftaran_uuid', '=', 'pendaftarans.uuid')
             // ->join('kodepenerbitans', 'bookings.kodepenerbitans_id', '=', 'kodepenerbitans.id')
             ->where('bookings.tanggal', request()->t)
             ->orderBy('bookings.created_at', 'ASC');
