@@ -182,7 +182,9 @@ class PendaftaranOnlineRepository
             }
         }
         $posisi = 1;
-        if($re->status_data == 1){
+        if($this->returnKodePenerbitan($re->keterangan) == '9' || $this->returnKodePenerbitan($re->keterangan) == '10') {
+            $posisi = 5;
+        }elseif($re->status_data == 1){
             $posisi = 1; 
         }
         $arrData = array(

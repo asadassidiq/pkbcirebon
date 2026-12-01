@@ -1952,7 +1952,8 @@ export const actions = {
         });
     },
     updatePendaftaran({ state, commit }, id) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve, reject) => {           
+            // state.pendaftaran.jenispendaftaran = ;
             PendaftaranService.updatePendaftaran(id, state.pendaftaran, state.perubahans)
                 .then(response => {
                     resolve(response.data);
