@@ -52,6 +52,7 @@
                                 <th>Jenis Pelayanan</th>
                                 <th>No Uji</th>
                                 <th>No Kendaraan</th>
+                                <!-- <th>Jenis Pendaftaran</th> -->
                                 <th>No Telp</th>
                                 <th>Modify</th>
                             </tr>

@@ -219,7 +219,7 @@ class PendaftaranRepository
                 } else {
                     $masaberlakuuji = substr($masaberlakuuji, 4, 4) . '-' . substr($masaberlakuuji, 2, 2) . '-' . substr($masaberlakuuji, 0, 2);
                 }
-                $data->jenispendaftaran = $kodepenerbitans_id;
+                // $data->jenispendaftaran = $kodepenerbitans_id;
             } else {
                 $masaberlakuuji = $tglpendaftaran;
                 $tgluji = $tglpendaftaran;
