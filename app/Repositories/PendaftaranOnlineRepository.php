@@ -111,6 +111,7 @@ class PendaftaranOnlineRepository
                     'uuid' => $data->uuid,
                     'kode_booking' => $data->kode_booking,
                     'keterangan' => $this->replaceJenisPenerbitan($data->jenis_uji),
+                    'kodepenerbitans_id' => $this->returnKodePenerbitan($this->replaceJenisPenerbitan($data->jenis_uji)),
                     'tglpendaftaran' => $data->tanggal,
                     'nouji' => $data->nomor_uji,
                     'noregistrasikendaraan' => $data->nomor_polisi,
