@@ -25,11 +25,13 @@
                         />
                     </div>
                     <div class="col-1">
-                        <router-link
+                        <!-- <router-link
                             :to="{ name: 'pendaftaran.add' }"
                             class="btn btn-sm btn-icon btn-light-success mr-2"
                             ><i class="flaticon2-add"></i>
-                        </router-link>
+                        </router-link> -->
+                        <a href="javascript:void(0)" @click="checkMaxRegistrasi" class="btn btn-sm btn-icon btn-light-success mr-2"
+                            ><i class="flaticon2-add"></i></a>
                     </div>
                     <div class="col-1">
                         <a
@@ -194,6 +196,7 @@ export default {
             "removePendaftaran",
             "editPendaftaran",
             "removePendaftaran",
+            "checkMaxRegistrasi"
         ]),
         deletePendaftaran(id) {
             Swal.fire({

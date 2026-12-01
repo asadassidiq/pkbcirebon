@@ -108,4 +108,7 @@ export default {
     setNoSurat() {
         return ApiService.get("/nosurat");
     },
+    checkMaxRegistrasi() {
+        return ApiService.get("/check-max-registrasi");
+    }
 };

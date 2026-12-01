@@ -74,6 +74,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::put('ulangifoto/{id}', 'PendaftaranController@ulangiFoto');
             Route::delete('/{id}', 'PendaftaranController@delete');
         });
+        Route::group(['middleware' => ['role:admin|petugas'], 'prefix' => 'check-max-registrasi'], function () {
+            Route::get('/', 'PendaftaranController@checkMaxRegistrasi');
+        });
 
         Route::group(['middleware' => ['role:admin|petugas'], 'prefix' => 'pendaftaranonline'], function () {
             Route::get('/{id}', 'PendaftaranOnlineController@getPendaftaran');

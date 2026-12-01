@@ -2109,6 +2109,23 @@ export const actions = {
         })
         .catch((err) => console.log(err));
     },
+    async checkMaxRegistrasi({ commit, state }) {
+        return await PendaftaranService.checkMaxRegistrasi().then(response => {
+            // commit("ASSIGN_RESPONBLUE", response.data.result);
+            if(response.data.result == 1){
+                this.router.push({ name: 'pendaftaran.add' });
+            }
+        })
+        .catch(error => {
+            if (error.response.status == 422) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: error.response.data.messages,
+                });
+            }
+        });
+    },
 };
 export const getters = {
     getEventById: state => id => {

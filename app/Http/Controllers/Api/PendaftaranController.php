@@ -189,4 +189,11 @@ class PendaftaranController extends Controller
         $pdf = PDF::loadView('cetak.formulir', $data);
         return $pdf->stream('Formulir Uji.pdf');
     }
+
+    public function checkMaxRegistrasi()
+    {
+        $data = $this->pendaftaranService->checkMaxRegistrasi();
+        return $data;
+    }
 }
+

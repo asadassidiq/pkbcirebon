@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Carbon\Carbon;
 use App\Models\Datakendaraan;
 use App\Models\Identitaskendaraan;
 use App\Repositories\PendaftaranRepository;
@@ -444,6 +445,24 @@ class PendaftaranService
             }
         }
         return $data;
+    }
+
+    public function checkMaxRegistrasi()
+    {
+        // $user = auth()->user();
+        // if ($user && strtoupper((string) $user->role) === 'ADMIN') {
+        //     return true;
+        // }
+
+        $checkWaktuNow = Carbon::now('Asia/Jakarta');
+        $jamMulai = Carbon::today('Asia/Jakarta')->setTime(13, 0, 0);
+        $jamSelesai = Carbon::today('Asia/Jakarta')->setTime(14, 0, 0);
+
+        if ($checkWaktuNow->greaterThanOrEqualTo($jamMulai) && $checkWaktuNow->lessThanOrEqualTo($jamSelesai)) {
+            return true;
+        }
+
+        return $this->error(false,'Jam Pendaftaran offline belum dimulai','',422);
     }
 
 }
