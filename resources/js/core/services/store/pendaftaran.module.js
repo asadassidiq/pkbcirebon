@@ -597,8 +597,12 @@ export const mutations = {
                     state.tipes = hasilFilter;
                 }else{
                     state.pendaftaran.mereklama = payload.merek;
-                    state.pendaftaran.merek= "";
-                    state.pendaftaran.idmerek= "";
+                    if(payload.idmerek > 0){
+                    }else{
+                        state.pendaftaran.merek= "";
+                        state.pendaftaran.idmerek= "";
+                    }
+                    
                 }
             }
             if(payload.tipe !== null && payload.tipe  !== undefined && payload.tipe  !== ""){
@@ -612,8 +616,12 @@ export const mutations = {
                     state.varians = hasilFilter;
                 }else{
                     state.pendaftaran.tipelama = payload.tipe;
-                    state.pendaftaran.tipe= "";
-                    state.pendaftaran.idtipe= "";
+                    if(payload.idtipe > 0){
+                    }else{
+                        state.pendaftaran.tipe= "";
+                        state.pendaftaran.idtipe= "";
+                    }
+                    
                 }
             }
             if(payload.jenis !== null && payload.jenis  !== undefined && payload.jenis  !== ""){
@@ -960,8 +968,12 @@ export const mutations = {
                     state.tipes = hasilFilter;
                 }else{
                     state.pendaftaran.mereklama= payload.merek
-                    state.pendaftaran.merek= "";
-                    state.pendaftaran.idmerek= "";
+                    if(payload.idmerek > 0){}
+                    else{
+                        state.pendaftaran.merek= "";
+                        state.pendaftaran.idmerek= "";
+                    }
+                    
                 }
             }
             if(payload.tipe !== null && payload.tipe  !== undefined && payload.tipe  !== ""){
@@ -975,8 +987,11 @@ export const mutations = {
                     state.varians = hasilFilter;
                 }else{
                     state.pendaftaran.tipelama= payload.tipe;
-                    state.pendaftaran.tipe= "";
-                    state.pendaftaran.idtipe= "";
+                    if(payload.idtipe > 0){}
+                    else{
+                        state.pendaftaran.tipe= "";
+                        state.pendaftaran.idtipe= "";
+                    }
                 }
             }
             if(payload.jenis !== null && payload.jenis  !== undefined && payload.jenis  !== ""){
