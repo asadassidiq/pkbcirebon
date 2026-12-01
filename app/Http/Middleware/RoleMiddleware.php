@@ -146,7 +146,7 @@ class RoleMiddleware
             if ($user->role == 'PENGUJI' || $user->role == 'ADMIN') {
                 $decrypted = $checkPs;
             }
-        } elseif ($ps == 'api/identitaskendaraan') {
+        } elseif ($ps == 'api/identitaskendaraan' || $ps == 'api/check-max-registrasi') {
             if ($user->role == 'KEPALA' || $user->role == 'PENGUJI' || $user->role == 'ADMIN' || $user->role == 'PETUGAS') {
                 $decrypted = $checkPs;
             }
