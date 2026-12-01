@@ -1,5 +1,6 @@
 import PendaftaranService from "../pendaftaran.service.js";
 import Swal from "sweetalert2";
+import router from "@/router";
 export const namespaced = true;
 
 export const state = {
@@ -2110,25 +2111,27 @@ export const actions = {
         .catch((err) => console.log(err));
     },
     async checkMaxRegistrasi({ commit, state }) {
-        return await PendaftaranService.checkMaxRegistrasi().then(response => {
-            // commit("ASSIGN_RESPONBLUE", response.data.result);
-            resolve(response.data);
-            if(response.data.result == 1){
-                this.router.push({ name: 'pendaftaran.add' });
+        try {
+            const response = await PendaftaranService.checkMaxRegistrasi();
+            const canRegister = response?.data?.result === 1 || response?.data?.result === true;
+
+            if (canRegister) {
+                router.push({ name: 'pendaftaran.add' });
             }
-        })
-        .catch(error => {
-            // console.log(error);
+
+            return response?.data;
+        } catch (error) {
             Swal.fire({
-                    icon: "error",
-                    title: "Oops...",
-                    text: 'Saat ini bukan jam pendaftaran offline',
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        this.router.push({ name: 'pendaftaran.data' });
-                    }
-                });
-        });
+                icon: "error",
+                title: "Oops...",
+                text: 'Saat ini bukan jam pendaftaran offline',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    router.push({ name: 'pendaftaran.data' });
+                }
+            });
+            throw error;
+        }
     },
 };
 export const getters = {
