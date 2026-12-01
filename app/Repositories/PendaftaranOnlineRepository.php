@@ -181,7 +181,7 @@ class PendaftaranOnlineRepository
                 
             }
         }
-        $posisi = 0;
+        $posisi = 1;
         if($re->status_data == 1){
             $posisi = 1; 
         }
