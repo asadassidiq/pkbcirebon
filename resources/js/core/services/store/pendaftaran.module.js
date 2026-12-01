@@ -2118,14 +2118,12 @@ export const actions = {
             }
         })
         .catch(error => {
-            console.log(error);
-            if (error == 'Error: [KTs] ApiService Error: Request failed with status code 422') {
-                Swal.fire({
+            // console.log(error);
+            Swal.fire({
                     icon: "error",
                     title: "Oops...",
-                    text: error.response.data.messages,
+                    text: 'Jam Pendaftaran offline belum dimulai atau sudah berakhir',
                 });
-            }
         });
     },
 };
