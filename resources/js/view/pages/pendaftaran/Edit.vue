@@ -51,7 +51,7 @@
                   <div class="col-sm-4">
                     <div class="form-group">
                       <label>Jenis Pelayanan</label>
-                      <select class="form-control" v-model="pendaftaran.kodepenerbitans_id" @change="getLastAntrian">
+                      <select class="form-control" v-model="pendaftaran.kodepenerbitans_id" @change="changePenerbitan()">
                         <option selected="selected" value="1">
                           Uji Pertama
                         </option>
@@ -1578,6 +1578,9 @@ export default {
         parseInt(this.pendaftaran.beratsumbu2) +
         parseInt(this.pendaftaran.beratsumbu3) +
         parseInt(this.pendaftaran.beratsumbu4);
+    },
+    changePenerbitan() {
+      this.getLastAntrian();
     },
     setKotaTujuan(value) {
       this.pendaftaran.tujuan = value.area_name;

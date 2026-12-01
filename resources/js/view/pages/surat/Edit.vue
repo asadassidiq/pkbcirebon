@@ -1675,6 +1675,9 @@ export default {
     readonly() {
       return this.state === "readonly";
     },
+    changePenerbitan() {
+      // this.getLastAntrian();
+    },
     handleFocus(field) {
       if (this.pendaftaran[field] === 0 || this.pendaftaran[field] === "0") {
         this.pendaftaran[field] = "";

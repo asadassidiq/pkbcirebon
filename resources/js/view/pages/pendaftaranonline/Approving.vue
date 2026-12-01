@@ -18,7 +18,7 @@
                     <div class="col-sm-4">
                         <div class="form-group">
                             <label class="text-warning">Jenis Pelayanan</label>
-                            <select class="form-control" v-model="pendaftaranonline.keterangan" @change="getLastAntrian">
+                            <select class="form-control" v-model="pendaftaranonline.keterangan" @change="changePenerbitan()">
                                 <option selected="selected" value="Uji Pertama">Uji Pertama</option>
                                 <option value="Uji Berkala">Uji Berkala</option>
                                 <option value="Numpang Uji Masuk">Numpang Uji Masuk</option>
@@ -276,6 +276,12 @@ export default {
     },
     created() {
         this.editPendaftaranOnline(this.$route.params.id).then(() => {
+            this.getLastAntrian();
+        });
+    },
+    methods: {
+        ...mapActions("pendaftaranonline", ["editPendaftaranOnline","submitApprove","reschedulePendaftaranOnline","complateDataandApprove","getLastAntrian"]),
+        changePenerbitan(){
             if(this.pendaftaranonline.keterangan == 'Uji Berkala'){
                 this.pendaftaranonline.kodepenerbitans_id = '2';
             }else if(this.pendaftaranonline.keterangan == 'Uji Pertama'){
@@ -289,12 +295,8 @@ export default {
             }else if(this.pendaftaranonline.keterangan == 'Mutasi Keluar'){
                 this.pendaftaranonline.kodepenerbitans_id = '10';
             }
-            console.log(this.pendaftaranonline.keterangan, this.pendaftaranonline.kodepenerbitans_id);
             this.getLastAntrian();
-        });
-    },
-    methods: {
-        ...mapActions("pendaftaranonline", ["editPendaftaranOnline","submitApprove","reschedulePendaftaranOnline","complateDataandApprove","getLastAntrian"]),
+        },
         checkBerkas() {
             if(this.pendaftaranonline.keterangan == 'Uji Pertama'){
                 if(!this.pendaftaranonline.v_stnk || !this.pendaftaranonline.v_srut) {
