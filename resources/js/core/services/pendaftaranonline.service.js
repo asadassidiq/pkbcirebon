@@ -15,7 +15,7 @@ export default {
     postApprove(approve) {
         return ApiService.post("/pendaftaranonline/approve", approve);
     },
-    deletependaftaranonline(id) {
+    deletePendaftaranOnline(id) {
         return ApiService.delete(`/pendaftaranonline/${id}`);
     },
     updatePendaftaranOnline(id, data) {
