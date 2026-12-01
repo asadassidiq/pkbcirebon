@@ -11,6 +11,16 @@ use App\Models\Kuota;
 use App\Models\PendaftaransOnline;
 use App\Models\Persuratan;
 use App\Models\UserOnline;
+use App\Models\BagianBawahKendaraan;
+use App\Models\BagianBelakangKendaraan;
+use App\Models\BagianDalamKendaraan;
+use App\Models\BagianDepanKendaraan;
+use App\Models\BagianKananKendaraan;
+use App\Models\BagianKiriKendaraan;
+use App\Models\DimensiKendaraan;
+use App\Models\IdentifikasiKendaraan;
+use App\Models\Catatan;
+use App\Models\LaikJalan;
 use App\Utils;
 use DB;
 
@@ -272,9 +282,27 @@ class PendaftaranOnlineRepository
 
     public function delete($id)
     {
-        $delete = $this->modelOnline->where('id', $id);
-        $delete->delete();
-        return $delete;
+        $deleteBookings = $this->modelOnline->where('pendaftaran_uuid', $id)->delete();
+        $delete = $this->model->where('uuid',$id)->first();
+        if($deleteBookings){
+            if($delete){
+                $dataId = $delete->id; 
+                $delete->delete();
+            }
+            if ($delete) {
+                Catatan::where('pendaftaran_id', $dataId)->delete();
+                LaikJalan::where('pendaftaran_id', $dataId)->delete();
+                BagianBawahKendaraan::where('pendaftaran_id', $dataId)->delete();
+                BagianDepanKendaraan::where('pendaftaran_id', $dataId)->delete();
+                BagianDalamKendaraan::where('pendaftaran_id', $dataId)->delete();
+                BagianKananKendaraan::where('pendaftaran_id', $dataId)->delete();
+                BagianKiriKendaraan::where('pendaftaran_id', $dataId)->delete();
+                DimensiKendaraan::where('pendaftaran_id', $dataId)->delete();
+                IdentifikasiKendaraan::where('pendaftaran_id', $dataId)->delete();
+                Persuratan::where('pendaftaran_id', $dataId)->delete();
+            }
+        }
+        return false;
     }
 
     private function checkStatusData($iden)

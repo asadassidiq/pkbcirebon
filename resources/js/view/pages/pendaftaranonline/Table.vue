@@ -90,6 +90,17 @@
                                         >
                                             <i class="fa fa-print text-warning"></i>
                                         </a>
+                                        <a
+                                            href="javascript:void(0)"
+                                            @click="
+                                                deletePendaftaran(pendaftaran.pendaftaran_uuid)
+                                            "
+                                            data-toggle="tooltip"
+                                            title="Hapus Pendaftaran"
+                                            v-if="pendaftaran.status != 'terdaftar'"
+                                        >
+                                            <i class="fas fa-trash text-danger"></i>
+                                        </a>
                                     </td>
                                 </tr>
                             </tbody>
@@ -259,9 +270,28 @@ export default {
         },
     },
     methods: {
-        ...mapActions("pendaftaranonline", ["getPendaftaranOnlines"]),
+        ...mapActions("pendaftaranonline", ["getPendaftaranOnlines", "removePendaftaran"]),
         deletePendaftaran(id) {
-
+            Swal.fire({
+                title: "Hapus Pendaftaran?",
+                text: "Anda yakin hapus data ini!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Iya, hapus ini!",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.removePendaftaran(id).then(() => {
+                        Swal.fire(
+                            "Deleted!",
+                            "Pendaftaran sudah terhapus.",
+                            "success",
+                        );
+                        this.getPendaftarans();
+                    });
+                }
+            });
         },
         customFormatter(today) {
             return today;

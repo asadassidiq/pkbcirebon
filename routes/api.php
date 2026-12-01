@@ -83,6 +83,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::post('/approve', 'PendaftaranOnlineController@approve');
             Route::post('/reschedule', 'PendaftaranOnlineController@reschedule');
             Route::post('/complate', 'PendaftaranOnlineController@complateDataandApprove');
+            Route::delete('/{id}', 'PendaftaranOnlineController@delete');
         });
 
         Route::group(['middleware' => ['role:admin|petugas'], 'prefix' => 'pendaftaran2'], function () {

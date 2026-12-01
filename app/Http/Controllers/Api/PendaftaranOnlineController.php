@@ -56,6 +56,12 @@ class PendaftaranOnlineController
         return $data;
     }
 
+    public function delete($id)
+    {
+        $data = $this->pendaftaranOnlineService->delete($id);
+        return $data;
+    }
+
     // public function update(PendaftaranUpdateRequest $request, $id)
     // {
     //     $data = $this->pendaftaranOnlineService->update($request, $id);

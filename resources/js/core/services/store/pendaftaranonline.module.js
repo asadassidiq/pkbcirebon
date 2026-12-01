@@ -253,10 +253,11 @@ export const actions = {
                 })
                 .catch(error => {
                     if (error.response.status == 422) {
-                        commit("SET_ERRORS", error.response.data.errors, {
-                            root: true
+                        Swal.fire({
+                            icon: "error",
+                            title: "Oops...",
+                            text: error.response.data.messages,
                         });
-                        // console.log(error.response.data.errors)
                     }
                 });
         });
@@ -269,10 +270,11 @@ export const actions = {
                 })
                 .catch(error => {
                     if (error.response.status == 422) {
-                        commit("SET_ERRORS", error.response.data.errors, {
-                            root: true
+                        Swal.fire({
+                            icon: "error",
+                            title: "Oops...",
+                            text: error.response.data.messages,
                         });
-                        // console.log(error.response.data.errors)
                     }
                 });
         });

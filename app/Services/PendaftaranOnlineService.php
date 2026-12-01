@@ -98,4 +98,9 @@ class PendaftaranOnlineService
         return $this->repoPendaftaranOnline->reschedule($request);
     }
 
+    public function delete($id)
+    {
+        return $this->repoPendaftaranOnline->delete($id);
+    }
+
 }
