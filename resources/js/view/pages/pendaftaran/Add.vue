@@ -1323,6 +1323,7 @@ export default {
     });
   },
   created() {
+    this.checkMaxRegistrasi();
     this.CLEAR_FORM();
     this.getKodewilayahs();
     this.getMereks();
@@ -1344,7 +1345,7 @@ export default {
   },
   methods: {
     ...mapMutations("pendaftaran", ["CLEAR_FORM","ASSING_UPDATE"]),
-    ...mapActions("pendaftaran", ["getMereks", "getTipes", "getVarians", "getJenis", "getSubJenis", "getJeniskendaraan", "getFuels", "getKelasJalans", "getKodewilayahs", "getIdentitaskendaraanNouji", "editPendaftaran", "submitPendaftaran", "submitPendaftaran2", "setNoSurat", "getNouji", "getKotas", "getKecamatans", "getKelurahans", "getVTA", "checkNU", "checkMU","checkLastExam","getJenisModel","getLastAntrian"]),
+    ...mapActions("pendaftaran", ["checkMaxRegistrasi","getMereks", "getTipes", "getVarians", "getJenis", "getSubJenis", "getJeniskendaraan", "getFuels", "getKelasJalans", "getKodewilayahs", "getIdentitaskendaraanNouji", "editPendaftaran", "submitPendaftaran", "submitPendaftaran2", "setNoSurat", "getNouji", "getKotas", "getKecamatans", "getKelurahans", "getVTA", "checkNU", "checkMU","checkLastExam","getJenisModel","getLastAntrian"]),
     isLocked(field) {
       return (
         this.pendaftaran[field] !== undefined ||
