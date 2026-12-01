@@ -2122,7 +2122,7 @@ export const actions = {
             Swal.fire({
                     icon: "error",
                     title: "Oops...",
-                    text: 'Jam Pendaftaran offline belum dimulai atau sudah berakhir',
+                    text: 'Saat ini bukan jam pendaftaran offline',
                 });
         });
     },
