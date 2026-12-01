@@ -2113,8 +2113,7 @@ export const actions = {
     async checkMaxRegistrasi({ commit, state }) {
         try {
             const response = await PendaftaranService.checkMaxRegistrasi();
-            console.log(response);
-            const canRegister = response === 1 || response === true;
+            const canRegister = response?.data?.result === 1 || response?.data?.result === true;
 
             if (canRegister) {
                 router.push({ name: 'pendaftaran.add' });

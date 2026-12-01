@@ -451,7 +451,7 @@ class PendaftaranService
     {
         $user = auth()->user();
         if ($user && strtoupper((string) $user->role) === 'ADMIN') {
-            return true;
+            return $this->success(true,'Bisa mendaftar','',200);
         }
 
         $checkWaktuNow = Carbon::now('Asia/Jakarta');
@@ -459,7 +459,7 @@ class PendaftaranService
         $jamSelesai = Carbon::today('Asia/Jakarta')->setTime(14, 0, 0);
 
         if ($checkWaktuNow->greaterThanOrEqualTo($jamMulai) && $checkWaktuNow->lessThanOrEqualTo($jamSelesai)) {
-            return true;
+            return $this->success(true,'Bisa mendaftar','',200);
         }
 
         return $this->error(false,'Saat ini bukan jam pendaftaran offline','',422);
