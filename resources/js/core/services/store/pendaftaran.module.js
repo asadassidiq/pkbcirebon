@@ -2119,7 +2119,7 @@ export const actions = {
         })
         .catch(error => {
             console.log(error);
-            if (error.response.status == 422) {
+            if (error == 'Error: [KTs] ApiService Error: Request failed with status code 422') {
                 Swal.fire({
                     icon: "error",
                     title: "Oops...",
