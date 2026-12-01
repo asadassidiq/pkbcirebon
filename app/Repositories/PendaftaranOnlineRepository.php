@@ -183,6 +183,7 @@ class PendaftaranOnlineRepository
             'status' => 1,
             'verif' => 1,
             'posisi' => $posisi,
+            'foto' => 0,
             'jenispendaftaran' => 'on',
             'noantrian' => $re->noantrian ?? '',
         );
