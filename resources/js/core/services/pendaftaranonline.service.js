@@ -30,4 +30,7 @@ export default {
     complateDataandApprove(request) {
         return ApiService.post("/pendaftaranonline/complate", request);
     },
+    getLastAntrian(date, kodepenerbitans_id) {
+        return ApiService.get(`/antrian/last?date=${date}&kodepenerbitans_id=${kodepenerbitans_id}`);
+    },
 };

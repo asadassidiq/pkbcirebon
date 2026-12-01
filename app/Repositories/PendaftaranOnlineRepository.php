@@ -173,10 +173,11 @@ class PendaftaranOnlineRepository
                 'tglsertifikatreg' => $re->tglsertifikatreg ?? '',
                 'tgl_registrasikendaraan' => $re->tgl_registrasikendaraan ?? '',
             ]);
-            if(!$createIden) {
+            if($createIden) {
                 $createDatakendaraan = $this->modelDataKendaraan->create([
                     'identitaskendaraan_id' => $createIden->id
                 ]);
+                $identitaskendaraan_id = $createIden->id;
                 
             }
         }

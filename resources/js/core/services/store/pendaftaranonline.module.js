@@ -328,6 +328,18 @@ export const actions = {
                 });
         });
     },
+
+    getLastAntrian({ commit, state }, payload) {
+        return new Promise((resolve, reject) => {
+            PendaftaranOnlineService.getLastAntrian(state.pendaftaran.tglpendaftaran, state.pendaftaran.kodepenerbitans_id)
+                .then(response => {
+                    resolve(response.data);
+                    state.pendaftaran.noantrian = response.data.result;
+                })
+                .catch(error => {
+                });
+        });
+    },
 };
 export const getters = {
     getEventById: state => id => {

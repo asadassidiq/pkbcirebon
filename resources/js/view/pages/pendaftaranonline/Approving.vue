@@ -275,10 +275,12 @@ export default {
         ]);
     },
     created() {
-        this.editPendaftaranOnline(this.$route.params.id);
+        this.editPendaftaranOnline(this.$route.params.id).then(() => {
+            this.getLastAntrian();
+        });
     },
     methods: {
-        ...mapActions("pendaftaranonline", ["editPendaftaranOnline","submitApprove","reschedulePendaftaranOnline","complateDataandApprove"]),
+        ...mapActions("pendaftaranonline", ["editPendaftaranOnline","submitApprove","reschedulePendaftaranOnline","complateDataandApprove","getLastAntrian"]),
         checkBerkas() {
             if(this.pendaftaranonline.keterangan == 'Uji Pertama'){
                 if(!this.pendaftaranonline.v_stnk || !this.pendaftaranonline.v_srut) {
