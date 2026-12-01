@@ -449,10 +449,10 @@ class PendaftaranService
 
     public function checkMaxRegistrasi()
     {
-        // $user = auth()->user();
-        // if ($user && strtoupper((string) $user->role) === 'ADMIN') {
-        //     return true;
-        // }
+        $user = auth()->user();
+        if ($user && strtoupper((string) $user->role) === 'ADMIN') {
+            return true;
+        }
 
         $checkWaktuNow = Carbon::now('Asia/Jakarta');
         $jamMulai = Carbon::today('Asia/Jakarta')->setTime(13, 0, 0);
