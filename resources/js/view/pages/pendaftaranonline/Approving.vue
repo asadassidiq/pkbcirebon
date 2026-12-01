@@ -18,7 +18,7 @@
                     <div class="col-sm-4">
                         <div class="form-group">
                             <label class="text-warning">Jenis Pelayanan</label>
-                            <select class="form-control" v-model="pendaftaranonline.keterangan" onChange="getLastAntrian()">
+                            <select class="form-control" v-model="pendaftaranonline.keterangan" @change="getLastAntrian">
                                 <option selected="selected" value="Uji Pertama">Uji Pertama</option>
                                 <option value="Uji Berkala">Uji Berkala</option>
                                 <option value="Numpang Uji Masuk">Numpang Uji Masuk</option>

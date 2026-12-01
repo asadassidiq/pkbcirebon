@@ -51,7 +51,7 @@
                   <div class="col-sm-4">
                     <div class="form-group">
                       <label>Jenis Pelayanan</label>
-                      <select class="form-control" v-model="pendaftaran.kodepenerbitans_id">
+                      <select class="form-control" v-model="pendaftaran.kodepenerbitans_id" @change="getLastAntrian">
                         <option selected="selected" value="1">
                           Uji Pertama
                         </option>
