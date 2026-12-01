@@ -12,8 +12,8 @@ export default {
     getIdentitaskendaraanNouji(nouji) {
         return ApiService.get(`/identitaskendaraan/nouji?nouji=${nouji}`);
     },
-    getLastAntrian(date) {
-        return ApiService.get(`/antrian/last?date=${date}`);
+    getLastAntrian(date, kodepenerbitans_id) {
+        return ApiService.get(`/antrian/last?date=${date}&kodepenerbitans_id=${kodepenerbitans_id}`);
     },
     getCheckNouji(nouji) {
         return ApiService.get(`/identitaskendaraan/check?nouji=${nouji}`);

@@ -490,7 +490,12 @@ class PendaftaranRepository
     public function getLastAntrian()
     {
         $date = str_replace("/", "", request()->date);
-        $data = $this->model->where('tglpendaftaran', $date)->orderBy('noantrian', 'DESC')->first();
+        $kodepenerbitans_id = str_replace("/", "",request()->kodepenerbitans_id);
+        if($kodepenerbitans_id > 8){
+            $data = $this->model->where('tglpendaftaran', $date)->whereIn('kodepenerbitans_id', ['9','10'])->orderBy('noantrian', 'DESC')->first();
+            return $data ? (int)$data->noantrian+1 : 1;
+        }
+        $data = $this->model->where('tglpendaftaran', $date)->where('kodepenerbitans_id', $kodepenerbitans_id)->orderBy('noantrian', 'DESC')->first();
         if($data){
             return (int)$data->noantrian+1;
         }else{

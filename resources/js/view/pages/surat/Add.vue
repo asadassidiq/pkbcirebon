@@ -1332,6 +1332,7 @@ export default {
 
     var CurrentDate = moment().format("YYYY-MM-DD");
     this.pendaftaran.tglpendaftaran = CurrentDate;
+    this.pendaftaran.kodepenerbitans_id = '9';
     this.setLastAntrian();
   },
   methods: {
