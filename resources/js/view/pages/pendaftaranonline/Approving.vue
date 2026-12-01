@@ -147,8 +147,8 @@
                     </div>
                     <div class="col-sm-4" >
                         <div class="form-group">
-                            <label class="text-warning">No Antrian</label>
-                            <input type="number" min="0" max="999" class="form-control  form-control-lg" name="noantrian"
+                            <label>No Antrian</label>
+                            <input type="number" min="0" max="999" class="form-control  form-control-lg" name="noantrian" :disabled="true"
                                 v-model="pendaftaranonline.noantrian"/>
                         </div>
                     </div>
