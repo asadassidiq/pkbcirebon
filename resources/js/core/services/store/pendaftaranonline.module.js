@@ -20,6 +20,7 @@ export const state = {
         tglpendaftaran:"",
         kode_booking:"",
         keterangan:"",
+        kodepenerbitans_id:"",
         nouji:"",
         noregistrasikendaraan:"",
         namapemohon:"",
@@ -80,6 +81,7 @@ export const mutations = {
             namapemohon:payload.namapemohon,
             nama:payload.nama,
             notelp:payload.notelp,
+            kodepenerbitans_id:payload.kodepenerbitans_id,
             merek:payload.merek,
             tipe:payload.tipe,
             jenis:payload.jenis,
@@ -331,10 +333,10 @@ export const actions = {
 
     getLastAntrian({ commit, state }, payload) {
         return new Promise((resolve, reject) => {
-            PendaftaranOnlineService.getLastAntrian(state.pendaftaran.tglpendaftaran, state.pendaftaran.kodepenerbitans_id)
+            PendaftaranOnlineService.getLastAntrian(state.pendaftaranonline.tglpendaftaran, state.pendaftaranonline.kodepenerbitans_id)
                 .then(response => {
                     resolve(response.data);
-                    state.pendaftaran.noantrian = response.data.result;
+                    state.pendaftaranonline.noantrian = response.data.result;
                 })
                 .catch(error => {
                 });

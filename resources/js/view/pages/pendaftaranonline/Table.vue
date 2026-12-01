@@ -30,11 +30,11 @@
                         <input class="form-control" type="text" placeholder="serach" v-model="search" />
                     </div>
                     <div class="col-2">
-                        <router-link
+                        <!-- <router-link
                             :to="{ name: 'pendaftaranonline.add' }"
                             class="btn btn-sm btn-icon btn-light-success mr-2"
                             ><i class="flaticon2-add"></i>
-                        </router-link>
+                        </router-link> -->
 
                         <a class="btn btn-sm btn-icon btn-light-info mr-2" @click.prevent="reload" title="reload data"><i
                                 class="flaticon2-reload"></i>
