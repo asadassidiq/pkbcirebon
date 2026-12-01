@@ -289,6 +289,7 @@ export default {
             }else if(this.pendaftaranonline.keterangan == 'Mutasi Keluar'){
                 this.pendaftaranonline.kodepenerbitans_id = '10';
             }
+            console.log(this.pendaftaranonline.keterangan, this.pendaftaranonline.kodepenerbitans_id);
             this.getLastAntrian();
         });
     },
