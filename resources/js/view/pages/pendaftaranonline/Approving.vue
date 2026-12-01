@@ -276,6 +276,19 @@ export default {
     },
     created() {
         this.editPendaftaranOnline(this.$route.params.id).then(() => {
+            if(this.pendaftaranonline.keterangan == 'Uji Berkala'){
+                this.pendaftaranonline.kodepenerbitans_id = '2';
+            }else if(this.pendaftaranonline.keterangan == 'Uji Pertama'){
+                this.pendaftaranonline.kodepenerbitans_id = '1';
+            }else if(this.pendaftaranonline.keterangan == 'Numpang Uji Masuk'){
+                this.pendaftaranonline.kodepenerbitans_id = '5';
+            }else if(this.pendaftaranonline.keterangan == 'Mutasi Masuk'){
+                this.pendaftaranonline.kodepenerbitans_id = '6';
+            }else if(this.pendaftaranonline.keterangan == 'Numpang Uji Keluar'){
+                this.pendaftaranonline.kodepenerbitans_id = '9';
+            }else if(this.pendaftaranonline.keterangan == 'Mutasi Keluar'){
+                this.pendaftaranonline.kodepenerbitans_id = '10';
+            }
             this.getLastAntrian();
         });
     },
