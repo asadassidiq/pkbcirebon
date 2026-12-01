@@ -462,7 +462,7 @@ class PendaftaranService
             return true;
         }
 
-        return $this->error(false,'Jam Pendaftaran offline belum dimulai','',422);
+        return $this->error(false,'Jam Pendaftaran offline belum dimulai atau sudah berakhir','',422);
     }
 
 }

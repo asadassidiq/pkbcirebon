@@ -2112,11 +2112,13 @@ export const actions = {
     async checkMaxRegistrasi({ commit, state }) {
         return await PendaftaranService.checkMaxRegistrasi().then(response => {
             // commit("ASSIGN_RESPONBLUE", response.data.result);
+            resolve(response.data);
             if(response.data.result == 1){
                 this.router.push({ name: 'pendaftaran.add' });
             }
         })
         .catch(error => {
+            console.log(error);
             if (error.response.status == 422) {
                 Swal.fire({
                     icon: "error",
