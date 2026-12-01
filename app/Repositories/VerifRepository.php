@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Traits\RepositoryTrait;
 use App\Models\LaikJalan;
 use App\Models\Pendaftaran;
+use App\Models\PendaftaransOnline;
 use App\Models\Datapengujian;
 use App\Models\Kepaladinas;
 use App\Models\Direktur;
@@ -23,14 +24,15 @@ class VerifRepository
 {
     use RepositoryTrait;
 
-    protected $model, $model1, $modelS, $modelI;
+    protected $model, $model1, $modelS, $modelI, $modelP;
 
-    public function __construct(LaikJalan $model, Pendaftaran $model1, Persuratan $modelS, Identitaskendaraan $modelI)
+    public function __construct(LaikJalan $model, Pendaftaran $model1, Persuratan $modelS, Identitaskendaraan $modelI, PendaftaransOnline $modelP)
     {
         $this->model = $model;
         $this->model1 = $model1;
         $this->modelS = $modelS;
         $this->modelI = $modelI;
+        $this->modelP = $modelP;
     }
 
     public function getAll()
@@ -1021,6 +1023,17 @@ class VerifRepository
         if ($update->save()) {
             if ($update->statuslulusuji == '1') {
                 $this->setDatapengujian($update->pendaftaran_id, $request->jenis_cetak ?? 0, $request->status_cetak ?? 0);
+            }
+
+            try {
+                if($update->statuslulusuji == '1'){
+                    $statusUji = 'lulus';
+                }else{
+                    $statusUji = 'tidak_lulus';
+                }
+                $this->modelP->where('pendaftaran_uuid', $update->uuid)->update(['status' => $statusUji]);
+            } catch (\Exception $e) {
+                // Handle exception if needed
             }
             
             return $update;
