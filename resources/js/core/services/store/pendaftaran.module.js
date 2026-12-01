@@ -2123,6 +2123,10 @@ export const actions = {
                     icon: "error",
                     title: "Oops...",
                     text: 'Saat ini bukan jam pendaftaran offline',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.router.push({ name: 'pendaftaran.data' });
+                    }
                 });
         });
     },
