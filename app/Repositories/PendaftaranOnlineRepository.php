@@ -203,8 +203,12 @@ class PendaftaranOnlineRepository
             'jenispendaftaran' => 'on',
             'noantrian' => $re->noantrian ?? '',
         );
-
-        $createPendaftaran = $this->model->create($arrData);
+        $checkDoubleInsert = $this->model->where('tglpendaftaran', $re->tglpendaftaran)->where('nouji', $re->nouji)->first();
+        if(!$checkDoubleInsert) {
+            $createPendaftaran = $this->model->create($arrData);
+        }else{
+            $createPendaftaran = $checkDoubleInsert;
+        }
         $updateBooking = $this->modelOnline->where('uuid', $re->uuid)->first();
         if($updateBooking) {
             $updateBooking->pendaftaran_uuid = $createPendaftaran->uuid;
