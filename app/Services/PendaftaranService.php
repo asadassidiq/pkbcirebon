@@ -368,6 +368,7 @@ class PendaftaranService
         // $checkData = $this->repoIden->checkNouji($request->nouji);
         // if($checkNorangka === false && $checkData === false){
             $dataUUID = $this->repoIden->getUUID($dataP['uuid']);
+            dd($dataUUID,$dataP);
             $dataIden = $this->repoIden->updateIdentitaskendaraan($pendaftaran,$dataUUID->uuid);
             if($dataIden){
                 // $dataKendaraan = $this->repoDatakendaraan->updateDatakendaraan($pendaftaran,$dataUUID->id);
