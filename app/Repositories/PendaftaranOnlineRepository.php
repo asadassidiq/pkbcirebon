@@ -185,9 +185,11 @@ class PendaftaranOnlineRepository
         }
         $posisi = 1;
         if($this->returnKodePenerbitan($re->keterangan) == '9' || $this->returnKodePenerbitan($re->keterangan) == '10') {
-            $posisi = 5;
+            $posisi = 0;
+            $foto = null;
         }elseif($re->status_data == 1){
             $posisi = 1; 
+            $foto = 0;
         }
         $arrData = array(
             'uuid' => $re->uuid,
@@ -199,7 +201,7 @@ class PendaftaranOnlineRepository
             'status' => 1,
             'verif' => 1,
             'posisi' => $posisi,
-            'foto' => 0,
+            'foto' => $foto ?? 0,
             'jenispendaftaran' => 'on',
             'noantrian' => $re->noantrian ?? '',
         );
