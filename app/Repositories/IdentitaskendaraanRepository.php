@@ -338,7 +338,7 @@ class IdentitaskendaraanRepository
     public function updateIdentitaskendaraan($request, $id)
     {
         $update = $this->model->where('uuid', $id)->first();
-        $update->update($request);
+        $update->update($request->all());
 
         if ($update->save()) {
             if ($update) {
