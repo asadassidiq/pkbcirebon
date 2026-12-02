@@ -852,6 +852,16 @@ class VerifRepository
         }
     }
 
+    public function updateStatusBooking($uuid, $status)
+    {
+        $data = $this->modelP->where('pendaftaran_uuid', $uuid)->first();
+        if ($data) {
+            $data->status_booking = $status;
+            return $data->save();
+        }
+        return false;
+    }
+
     public function replicate($id)
     {
         $data = $this->model1->select('idx')->where('id',$id)->first();
@@ -1024,18 +1034,6 @@ class VerifRepository
             if ($update->statuslulusuji == '1') {
                 $this->setDatapengujian($update->pendaftaran_id, $request->jenis_cetak ?? 0, $request->status_cetak ?? 0);
             }
-
-            try {
-                if($update->statuslulusuji == '1'){
-                    $statusUji = 'lulus';
-                }else{
-                    $statusUji = 'tidak_lulus';
-                }
-                $this->modelP->where('pendaftaran_uuid', $update->uuid)->update(['status' => $statusUji]);
-            } catch (\Exception $e) {
-                // Handle exception if needed
-            }
-            
             return $update;
         }
         return false;

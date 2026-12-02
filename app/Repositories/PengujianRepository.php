@@ -781,25 +781,26 @@ class PengujianRepository
                     $po->update(['status' => 'sedang_uji']);
                     $po->save();
                 }
-            }elseif($data->posverif == 1) {
-                $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
-                if ($po) {
-                    $po->update(['status' => 'lulus']);
-                    $po->save();
-                }
-            }elseif($data->posverif == 0) {
-                $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
-                if ($po) {
-                    $po->update(['status' => 'tidak_lulus']);
-                    $po->save();
-                }
-            }elseif($data->posverif == null) {
-                $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
-                if ($po) {
-                    $po->update(['status' => 'menunggu']);
-                    $po->save();
-                }
             }
+            // elseif($data->posverif == 1) {
+            //     $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
+            //     if ($po) {
+            //         $po->update(['status' => 'lulus']);
+            //         $po->save();
+            //     }
+            // }elseif($data->posverif == 0) {
+            //     $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
+            //     if ($po) {
+            //         $po->update(['status' => 'tidak_lulus']);
+            //         $po->save();
+            //     }
+            // }elseif($data->posverif == null) {
+            //     $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
+            //     if ($po) {
+            //         $po->update(['status' => 'menunggu']);
+            //         $po->save();
+            //     }
+            // }
         }
     }
 

@@ -101,6 +101,11 @@ class VerifService
         return $this->repoVerif->setDatapengujian($id,$jenis_cetak,$status);
     }
 
+    public function updateStatusBooking($uuid, $status)
+    {
+        return $this->repoVerif->updateStatusBooking($uuid, $status);
+    }
+
     public function delete($id)
     {
         return $this->repoVerif->destroy($this->repoVerif->getVerif($id));

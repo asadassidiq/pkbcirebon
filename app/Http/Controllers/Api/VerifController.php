@@ -128,7 +128,7 @@ class VerifController extends Controller
 
         $request->merge([
             'statuslulusuji' => $request->verif,
-            'idpenguji'    => $user['id'],
+            'idpenguji'    => $user->id,
         ]);
 
         if ($status_check) {
@@ -156,9 +156,19 @@ class VerifController extends Controller
                     $ps = 5;
                 }
                 $check->posverif      = $request->verif;
-                $check->user_posverif = $user['id'];
+                $check->user_posverif = $user->id;
                 $check->posisi = $ps;
                 $check->save();
+
+                if($check){
+                    
+                    if($request->verif == '1'){
+                        $statusUji = 'lulus';
+                    }else{
+                        $statusUji = 'tidak_lulus';
+                    }
+                    $this->verifService->updateStatusBooking($check->uuid, $statusUji);
+                }
             }
 
             // try{
@@ -168,11 +178,6 @@ class VerifController extends Controller
 
             return $this->returnJson(true, 'Verif Updated');
         } else {
-            // $request->merge([
-            //     'statuslulusuji' => $request->verif,
-            //     'idpenguji'    => $user['id'],
-            // ]);
-
             
             $data = $this->verifService->update($request, $check->id);
             if ($data) {
@@ -193,9 +198,18 @@ class VerifController extends Controller
                     $ps = 5;
                 }
                 $check->posverif      = $request->verif;
-                $check->user_posverif = $user['id'];
+                $check->user_posverif = $user->id;
                 $check->posisi = $ps;
                 $check->save();
+                if($check){
+                    
+                    if($request->verif == '1'){
+                        $statusUji = 'lulus';
+                    }else{
+                        $statusUji = 'tidak_lulus';
+                    }
+                    $this->verifService->updateStatusBooking($check->uuid, $statusUji);
+                }
             }
 
             // if ($data && $check->kodepenerbitans_id != '12') {
