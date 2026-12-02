@@ -57,8 +57,8 @@ class PendaftaranOnlineRepository
         }
         if ($search != '') {
             $data = $data->where(function ($query) use ($search) {
-                $query->where('bookings.noregistrasikendaraan', 'LIKE', '%' . $search . '%')
-                    ->orWhere('bookings.nouji', 'LIKE', '%' . $search . '%');
+                $query->where('bookings.nomor_polisi', 'LIKE', '%' . $search . '%')
+                    ->orWhere('bookings.nomor_uji', 'LIKE', '%' . $search . '%');
             });
         }
         return $data->paginate(10);
