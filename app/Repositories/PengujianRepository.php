@@ -776,25 +776,25 @@ class PengujianRepository
         $data->save();
         if ($data->save()) {
             if($posisi >= 1 && $posisi <= 5) {
-                $po = $this->modelPendaftaransOnline->where('uuid', $data->uuid)->first();
+                $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
                 if ($po) {
                     $po->update(['status' => 'sedang_uji']);
                     $po->save();
                 }
             }elseif($data->posverif == 1) {
-                $po = $this->modelPendaftaransOnline->where('uuid', $data->uuid)->first();
+                $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
                 if ($po) {
                     $po->update(['status' => 'lulus']);
                     $po->save();
                 }
             }elseif($data->posverif == 0) {
-                $po = $this->modelPendaftaransOnline->where('uuid', $data->uuid)->first();
+                $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
                 if ($po) {
                     $po->update(['status' => 'tidak_lulus']);
                     $po->save();
                 }
             }elseif($data->posverif == null) {
-                $po = $this->modelPendaftaransOnline->where('uuid', $data->uuid)->first();
+                $po = $this->modelPendaftaransOnline->where('pendaftaran_uuid', $data->uuid)->first();
                 if ($po) {
                     $po->update(['status' => 'menunggu']);
                     $po->save();
