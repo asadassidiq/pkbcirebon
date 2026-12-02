@@ -259,7 +259,7 @@ export default {
             this.getPendaftaranOnlines();
         },
         search() {
-            this.getPendaftarans(this.search);
+            this.getPendaftaranOnlines(this.search);
         },
         tgl() {
             this.$store.commit("pendaftaranonline/SET_TGL", this.customFormatter(this.tgl));
