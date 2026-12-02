@@ -367,9 +367,9 @@ class PendaftaranService
         // $checkNorangka = $this->repoIden->checkNorangka($request->nouji,$request->norangka);
         // $checkData = $this->repoIden->checkNouji($request->nouji);
         // if($checkNorangka === false && $checkData === false){
-            $dataUUID = $this->repoIden->getUUID($dataP['uuid']);
-            dd($dataUUID,$dataP);
-            $dataIden = $this->repoIden->updateIdentitaskendaraan($pendaftaran,$dataUUID->uuid);
+            // $dataUUID = $this->repoIden->getUUID($dataP['uuid']);
+            // dd($dataUUID,$dataP);
+            $dataIden = $this->repoIden->updateIdentitaskendaraan($pendaftaran,$dataP->identitaskendaraan_id);
             if($dataIden){
                 // $dataKendaraan = $this->repoDatakendaraan->updateDatakendaraan($pendaftaran,$dataUUID->id);
                 $statusDatakendaraan = true;
