@@ -856,7 +856,7 @@ class VerifRepository
     {
         $data = $this->modelP->where('pendaftaran_uuid', $uuid)->first();
         if ($data) {
-            $data->status_booking = $status;
+            $data->status = $status;
             return $data->save();
         }
         return false;
