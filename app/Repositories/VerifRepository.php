@@ -1031,7 +1031,7 @@ class VerifRepository
                 }else{
                     $statusUji = 'tidak_lulus';
                 }
-                // $this->modelP->where('pendaftaran_uuid', $update->uuid)->update(['status' => $statusUji]);
+                $this->modelP->where('pendaftaran_uuid', $update->uuid)->update(['status' => $statusUji]);
             } catch (\Exception $e) {
                 // Handle exception if needed
             }
