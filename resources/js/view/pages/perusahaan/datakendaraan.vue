@@ -153,6 +153,26 @@ export default {
             kendaraans: state => state.kendaraans,
             newKendaraan: state => state.newKendaraan,
         }),
+
+        page: {
+            get() {
+                return this.$store.state.perusahaan.page;
+            },
+            set(val) {
+                this.$store.commit("perusahaan/SET_PAGE", val);
+            },
+        },
+    },
+    watch: {
+        page() {
+            const id = this.$route && this.$route.params ? this.$route.params.id : null;
+            this.getDatakendaraanOnline(id);
+        },
+        search() {
+            const id = this.$route && this.$route.params ? this.$route.params.id : null;
+            this.$store.commit("perusahaan/SET_SEARCH", this.search);
+            this.getDatakendaraanOnline(id);
+        },
     },
     methods: {
         ...mapMutations("perusahaan", ["CLEAR_KENDARAAN_FORM"]),

@@ -24,6 +24,7 @@ export const state = {
         noregistrasikendaraan: "",
         nouji: ""
     },
+    search:"",
     carinouji:"",
     page: 1
 };
@@ -37,6 +38,9 @@ export const mutations = {
     },
     SET_PAGE(state, payload) {
         state.page = payload;
+    },
+    SET_SEARCH(state, payload) {
+        state.search = payload;
     },
     ASSIGN_FORM(state, payload) {
         state.perusahaan = {
@@ -112,7 +116,7 @@ export const actions = {
     },
     getDatakendaraanOnline({ commit, state }, payload) {
         return new Promise((resolve, reject) => {
-            PerusahaanService.getDatakendaraanOnline(payload)
+            PerusahaanService.getDatakendaraanOnline(payload, state.search)
                 .then(response => {
                     commit("ASSING_DATA_KENDARAAN", response.data.result);
                     resolve(response.data);

@@ -6,8 +6,8 @@ export default {
     getPerusahaans(page,tipe,search) {
         return ApiService.get(`/perusahaan?page=${page}&t=${tipe}&q=${search}`);
     },
-    getPerusahaan(id) {
-        return ApiService.get(`/perusahaan/user/${id}`);
+    getPerusahaan(id,search) {
+        return ApiService.get(`/perusahaan/user/${id}?s=${search}`);
     },
     updatePerusahaan(id, data) {
         return ApiService.put(`/perusahaan/${id}`, data);
