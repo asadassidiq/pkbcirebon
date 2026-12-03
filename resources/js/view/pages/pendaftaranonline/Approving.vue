@@ -187,7 +187,7 @@
                             </label>
                         </div>
                     </div>
-                    <div class="col-4" v-if="pendaftaranonline.keterangan == 'Numpang Uji Keluar' || pendaftaranonline.keterangan == 'Uji Berkala' || pendaftaranonline.keterangan == 'Rusak' || pendaftaranonline.keterangan == 'Mutasi Masuk'">
+                    <div class="col-4" v-if="pendaftaranonline.keterangan == 'Numpang Uji Keluar' || pendaftaranonline.keterangan == 'Uji Berkala' || pendaftaranonline.keterangan == 'Rusak' || pendaftaranonline.keterangan == 'Mutasi Masuk' || pendaftaranonline.keterangan == 'Numpang Uji Masuk'">
                         <div class="checkbox-list">
                             <label class="checkbox">
                                 <input type="checkbox" name="v_smartcard" v-model="pendaftaranonline.v_smartcard" :true-value="1" :false-value="0"/>
@@ -339,7 +339,7 @@ export default {
                     return false;
                 }
             }else if(this.pendaftaranonline.keterangan == 'Numpang Uji Keluar'){
-                if(!this.pendaftaranonline.v_stnk || !this.pendaftaranonline.v_smartcard) {
+                if(!this.pendaftaranonline.v_stnk || !this.pendaftaranonline.v_smartcard || !this.pendaftaranonline.v_suratketerangan) {
                     Swal.fire({
                         icon: 'warning',
                         title: 'Berkas belum lengkap',
