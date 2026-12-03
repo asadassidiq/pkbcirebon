@@ -116,7 +116,7 @@ export const actions = {
     },
     getDatakendaraanOnline({ commit, state }, payload) {
         return new Promise((resolve, reject) => {
-            PerusahaanService.getDatakendaraanOnline(payload, state.search)
+            PerusahaanService.getDatakendaraanOnline(payload, state.page, state.search)
                 .then(response => {
                     commit("ASSING_DATA_KENDARAAN", response.data.result);
                     resolve(response.data);
