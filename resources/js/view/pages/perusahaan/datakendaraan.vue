@@ -81,7 +81,7 @@
                         v-model="page"
                         :total-rows="kendaraans.total"
                         :per-page="kendaraans.per_page"
-                        aria-controls="perusahaans"
+                        aria-controls="kendaraans"
                         v-if="
                             kendaraans.data &&
                             kendaraans.data.length > 0
