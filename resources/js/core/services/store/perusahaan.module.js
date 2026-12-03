@@ -116,7 +116,8 @@ export const actions = {
     },
     getDatakendaraanOnline({ commit, state }, payload) {
         return new Promise((resolve, reject) => {
-            PerusahaanService.getDatakendaraanOnline(payload, state.page, state.search)
+        let search = typeof state.search != "undefined" ? state.search : "";
+            PerusahaanService.getDatakendaraanOnline(payload, state.page, search)
                 .then(response => {
                     commit("ASSING_DATA_KENDARAAN", response.data.result);
                     resolve(response.data);
