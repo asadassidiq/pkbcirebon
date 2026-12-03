@@ -171,7 +171,7 @@ class PendaftaranService
                         $statusDatakendaraan = false;
                     }
                 }
-                $dataIden = $this->repoIden->updateIdentitaskendaraan($pendaftaran,$dataUUID->uuid);
+                $dataIden = $this->repoIden->updateIdentitaskendaraan($pendaftaran,$dataUUID->id);
                 if($dataIden){
                     // $dataKendaraan = $this->repoDatakendaraan->updateDatakendaraan($pendaftaran,$dataIden->id);
                     $statusDatakendaraan = true;
