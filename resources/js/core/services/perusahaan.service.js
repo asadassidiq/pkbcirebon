@@ -6,14 +6,14 @@ export default {
     getPerusahaans(page,tipe,search) {
         return ApiService.get(`/perusahaan?page=${page}&t=${tipe}&q=${search}`);
     },
-    getPerusahaan(id, page = 1, search) {
-        return ApiService.get(`/perusahaan/user/${id}?page=${page}&s=${search}`);
+    getPerusahaan(id) {
+        return ApiService.get(`/perusahaan/user/${id}`);
     },
     updatePerusahaan(id, data) {
         return ApiService.put(`/perusahaan/${id}`, data);
     },
-    getDatakendaraanOnline(id) {
-        return ApiService.get(`/perusahaan/${id}`);
+    getDatakendaraanOnline(id, page = 1, search = "") {
+        return ApiService.get(`/perusahaan/${id}?page=${page}&s=${search}`);
     },
     storeDatakendaraanOnline(data) {
         return ApiService.post(`/perusahaan`, data);
