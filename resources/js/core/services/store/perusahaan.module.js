@@ -20,6 +20,7 @@ export const state = {
         file_formulir: ""
     },
     newKendaraan: {
+        id: "",
         uuid: "",
         noregistrasikendaraan: "",
         nouji: ""
@@ -60,6 +61,7 @@ export const mutations = {
     },
     ASSIGN_KENDARAAN_FORM(state, payload) {
         state.newKendaraan = {
+            id: payload.id,
             uuid: payload.uuid,
             noregistrasikendaraan: payload.noregistrasikendaraan,
             nouji: payload.nouji
@@ -67,6 +69,7 @@ export const mutations = {
     },
     CLEAR_KENDARAAN_FORM(state) {
         state.newKendaraan = {
+            id: "",
             uuid: "",
             noregistrasikendaraan: "",
             nouji: ""

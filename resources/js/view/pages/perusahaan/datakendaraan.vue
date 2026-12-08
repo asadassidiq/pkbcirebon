@@ -202,7 +202,7 @@ export default {
                     this.reload();
                 });
             } else if (this.status === 'edit') {
-                this.updateKendaraan(this.newKendaraan.uuid).then(() => {
+                this.updateKendaraan(this.newKendaraan.id).then(() => {
                     Swal.fire({
                         icon: "success",
                         title: "Berhasil",

@@ -84,16 +84,16 @@ class UserOnlineRepository
         if ($existingData) {
             if ($data['nouji'] != '-' && $data['nouji'] != '') {
                 $checkDoubleNouji = $this->model1->where('user_id', $id)->where('nouji', $data['nouji'])->first();
-                if ($checkDoubleNouji && $data['nouji'] != $existingData->nouji) {
+                if ($checkDoubleNouji && $data['nouji'] != $checkDoubleNouji->nouji) {
                     return 'Data dengan nomor uji tersebut sudah ada.';
                 }
             }
             $checkDoubleNoregistrasikendaraan = $this->model1->where('user_id', $id)->where('noregistrasikendaraan', $data['noregistrasikendaraan'])->first();
-            if ($checkDoubleNoregistrasikendaraan && $data['noregistrasikendaraan'] != $existingData->noregistrasikendaraan) {
+            if ($checkDoubleNoregistrasikendaraan && $data['noregistrasikendaraan'] != $checkDoubleNoregistrasikendaraan->noregistrasikendaraan) {
                 return 'Data dengan nomor registrasi kendaraan tersebut sudah ada.';
             }
-            $existingData->noregistrasikendaraan = $data['noregistrasikendaraan'] ?? $existingData->noregistrasikendaraan;
-            $existingData->nouji = $data['nouji'] ?? $existingData->nouji;
+            $existingData->noregistrasikendaraan = $data['noregistrasikendaraan'];
+            $existingData->nouji = $data['nouji'];
             // $existingData->status = $data['status'] ?? $existingData->status;
             $existingData->save();
         }
