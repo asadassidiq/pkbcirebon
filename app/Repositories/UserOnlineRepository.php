@@ -93,12 +93,7 @@ class UserOnlineRepository
                 return 'Data dengan nomor registrasi kendaraan tersebut sudah ada.';
             }
 
-            // return $existingData->update($data);
-            return $existingData;
-            // $existingData->noregistrasikendaraan = $data['noregistrasikendaraan'];
-            // $existingData->nouji = $data['nouji'];
-            // // $existingData->status = $data['status'] ?? $existingData->status;
-            // $existingData->save();
+            return $existingData->update($data);
         }
         return null;
     }
