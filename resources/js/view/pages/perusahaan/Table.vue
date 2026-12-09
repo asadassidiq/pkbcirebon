@@ -39,7 +39,7 @@
                                 <th>Nama Perusahaan</th>
                                 <th>No Telp</th>
                                 <th>Email</th>
-                                <th>Jumlah Kendaraan</th>
+                                <th>Kendaraan</th>
                                 <th>Di Buat</th>
                                 <th>Modify</th>
                             </tr>
@@ -58,12 +58,23 @@
                                 <td>
                                     {{ perusahaan.total_kendaraan ?? 0 }}
                                     <router-link
+                                        class="btn btn-sm btn-primary mr-2"
                                         :to="{
                                             name: 'perusahaan.datakendaraan',
                                             params: { id: perusahaan.uuid },
                                         }"
                                     >
-                                        <i class="fa fa-edit text-success"></i>
+                                        <i class="fa fa-edit mr-1"></i> Kendaraan
+                                    </router-link>
+
+                                    <router-link
+                                        class="btn btn-sm btn-info"
+                                        :to="{
+                                            name: 'perusahaan.riwayatbooking',
+                                            params: { id: perusahaan.uuid },
+                                        }"
+                                    >
+                                        <i class="fa fa-history mr-1"></i> Riwayat
                                     </router-link>
                                 </td>
                                 <td>{{ formatCreatedAt(perusahaan.created_at) }}</td>

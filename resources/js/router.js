@@ -512,6 +512,11 @@ export default new Router({
               name: "perusahaan.datakendaraan",
               component: () => import("@/view/pages/perusahaan/Datakendaraan.vue"),
             },
+            {
+              path: "riwayatbooking/:id",
+              name: "perusahaan.riwayatbooking",
+              component: () => import("@/view/pages/perusahaan/RiwayatBooking.vue"),
+            },
           ]
         },
         

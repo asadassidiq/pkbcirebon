@@ -276,9 +276,11 @@ export const actions = {
                 });
         });
     },
-    getRiwayatBookingOnline({ commit }, { id, page = 1, search = "" }) {
+    getRiwayatBookingOnline({ commit, state }, payload) {
         return new Promise((resolve, reject) => {
-            PerusahaanService.getRiwayatBookingOnline(id, page, search)
+        let search = typeof state.search != "undefined" ? state.search : "";
+        return new Promise((resolve, reject) => {
+            PerusahaanService.getRiwayatBookingOnline(payload, state.page, search)
                 .then(response => {
                     commit("ASSING_DATA_RIWAYAT_BOOKING", response.data.result);
                     resolve(response.data);
@@ -286,6 +288,7 @@ export const actions = {
                 .catch(error => {
                     reject(error);
                 });
+            });
         });
     },
 };
