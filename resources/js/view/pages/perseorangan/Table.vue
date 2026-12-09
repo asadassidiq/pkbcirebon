@@ -53,7 +53,6 @@
                                 <td>{{ perseorangan.telepon }}</td>
                                 <td>{{ perseorangan.email }}</td>
                                 <td>
-                                    <!-- {{ perseorangan.total_kendaraan ?? 0 }} -->
                                     <router-link class="btn btn-sm btn-icon btn-light-primary"
                                         :to="{
                                             name: 'perseorangan.datakendaraan',
