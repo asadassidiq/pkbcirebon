@@ -46,7 +46,7 @@ class UserOnlineRepository
         $search = str_replace("/", "", request()->q);
         $user = $this->model->where('uuid', $id)->first();
         if($user->tipe_akun == 'perseorangan') {
-            $data = $this->model->select('users_pkb.uuid','bookings.nomor_uji as nouji', 'bookings.nomor_polisi as noregistrasikendaraan','identitaskendaraans.tglberlakuuji')->leftjoin('identitaskendaraans', 'identitaskendaraans.nouji', '=', 'bookings.nomor_uji')->where('user_id', $user->id);
+            $data = $this->model->select('users_pkb.uuid','bookings.nomor_uji as nouji', 'bookings.nomor_polisi as noregistrasikendaraan','identitaskendaraans.tglberlakuuji')->leftjoin('identitaskendaraans', 'identitaskendaraans.nouji', '=', 'bookings.nomor_uji')->where('users_pkb.id', $user->id);
             if ($search != '') {
                 $data = $data->where('bookings.nomor_polisi', 'LIKE', '%' . $search . '%')
                             ->orWhere('bookings.nomor_uji', 'LIKE', '%' . $search . '%');
