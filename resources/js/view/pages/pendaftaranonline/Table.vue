@@ -58,8 +58,8 @@
                                 <tr v-for="pendaftaran, index in pendaftaranonline.pendaftaranonlines.data" :key="pendaftaran.uuid">
                                     <td>{{ pendaftaran.noantrian }}</td>
                                     <td>{{ pendaftaran.jenis_uji }}</td>
-                                    <td>{{ pendaftaran.nouji }}</td>
-                                    <td>{{ pendaftaran.noregistrasikendaraan }}</td>
+                                    <td>{{ pendaftaran.nouji ?? pendaftaran.nomor_uji }}</td>
+                                    <td>{{ pendaftaran.noregistrasikendaraan ?? pendaftaran.nomor_polisi }}</td>
                                     <td>{{ pendaftaran.status }}</td>
                                     <td>
                                         <router-link v-if="pendaftaran.status == 'terdaftar'"
