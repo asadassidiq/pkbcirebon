@@ -38,7 +38,7 @@
                                 <th>Nama Akun</th>
                                 <th>No Telp</th>
                                 <th>Email</th>
-                                <th>Cek Kendaraan</th>
+                                <th>-</th>
                                 <th>Modify</th>
                             </tr>
                         </thead>
@@ -60,7 +60,15 @@
                                             params: { id: perseorangan.uuid },
                                         }"
                                     >
-                                        <i class="fa fa-edit text-success"></i>
+                                        <i class="fa fa-edit text-success">kendaraan</i>
+                                    </router-link>
+                                    <router-link
+                                        :to="{
+                                            name: 'perseorangan.riwayatbooking',
+                                            params: { id: perseorangan.uuid },
+                                        }"
+                                    >
+                                        <i class="fa fa-history text-info">riwayat</i>
                                     </router-link>
                                 </td>
                                 <td>

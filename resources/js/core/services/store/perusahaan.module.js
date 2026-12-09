@@ -4,6 +4,7 @@ export const namespaced = true;
 
 export const state = {
     perusahaans: [],
+    riwayatBookings: [],
     kendaraans: [],
     perusahaan: {
         uuid: "",
@@ -36,6 +37,9 @@ export const mutations = {
     },
     ASSING_DATA_KENDARAAN(state, kendaraan) {
         state.kendaraans = kendaraan;
+    },
+    ASSING_DATA_RIWAYAT_BOOKING(state, riwayatBookings) {
+        state.riwayatBookings = riwayatBookings;
     },
     SET_PAGE(state, payload) {
         state.page = payload;
@@ -269,6 +273,18 @@ export const actions = {
                             text: error.response.data.messages,
                         });
                     }
+                });
+        });
+    },
+    getRiwayatBookingOnline({ commit }, { id, page = 1, search = "" }) {
+        return new Promise((resolve, reject) => {
+            PerusahaanService.getRiwayatBookingOnline(id, page, search)
+                .then(response => {
+                    commit("ASSING_DATA_RIWAYAT_BOOKING", response.data.result);
+                    resolve(response.data);
+                })
+                .catch(error => {
+                    reject(error);
                 });
         });
     },

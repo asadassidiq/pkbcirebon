@@ -108,4 +108,22 @@ class UserOnlineRepository
         return null;
     }
 
+    public function getRiwayatBookingOnline($id)
+    {
+        $search = str_replace("/", "", request()->q);
+        $data = $this->model->select('users_pkb.uuid','bookings.kode_booking','bookings.nomor_uji','identitaskendaraans.nouji', 'bookings.nomor_polisi','identitaskendaraans.noregistrasikendaraan','bookings.tanggal','bookings.jenis_uji', 'bookings.status')
+            ->leftJoin('bookings', 'bookings.user_id', '=', 'users_pkb.id')
+            ->leftJoin('pendaftarans', 'pendaftarans.uuid', '=', 'bookings.pendaftaran_uuid')
+            ->leftjoin('identitaskendaraans', 'identitaskendaraans.nouji', '=', 'bookings.nomor_uji')
+            ->where('users_pkb.uuid', $id)
+            ->where(function($query) use ($search) {
+            $query->where('bookings.kode_booking', 'like', "%{$search}%")
+                    ->orWhere('bookings.nomor_uji', 'like', "%{$search}%")
+                    ->orWhere('identitaskendaraans.nouji', 'like', "%{$search}%")
+                    ->orWhere('bookings.nomor_polisi', 'like', "%{$search}%")
+                    ->orWhere('identitaskendaraans.noregistrasikendaraan', 'like', "%{$search}%");
+            });
+        return $data->paginate(10);
+    }
+
 }

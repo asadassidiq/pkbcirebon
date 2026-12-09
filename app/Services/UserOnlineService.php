@@ -54,4 +54,9 @@ class UserOnlineService
     {
         return $this->repository->deleteDatakendaraanOnline($id);
     }
+
+    public function getRiwayatBookingOnline($id)
+    {
+        return $this->repository->getRiwayatBookingOnline($id);
+    }
 }

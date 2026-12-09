@@ -52,4 +52,10 @@ class UserOnlineController extends Controller
         $data = $this->service->deleteDatakendaraanOnline($id);
         return $this->returnJson($data);
     }
+
+    public function getRiwayatBookingOnline(string $id)
+    {
+        $data = $this->service->getRiwayatBookingOnline($id);
+        return $this->returnJson($data);
+    }
 }

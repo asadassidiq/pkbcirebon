@@ -310,5 +310,9 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
             Route::get('/user/{id}', 'UserOnlineController@getUserOnline');
             Route::delete('/{id}', 'UserOnlineController@deleteDatakendaraanOnline');
         });
+
+        Route::group(['middleware' => ['role:admin|petugas'], 'prefix' => 'riwayat-booking'], function () {
+            Route::get('/{id}', 'UserOnlineController@getRiwayatBookingOnline');
+        });
     });
 });

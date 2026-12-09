@@ -47,6 +47,7 @@ class RoleMiddleware
             || $ps == 'api/master'
             || $ps == 'api/perusahaan'
             || $ps == 'api/perseorangan'
+            || $ps == 'api/riwayat-booking'
         ) {
             $encrypted = $user->pf;
             $checkPs = $user->username . 'pendaftaranok';

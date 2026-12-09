@@ -23,5 +23,8 @@ export default {
     },
     deleteDatakendaraanOnline(id) {
         return ApiService.delete(`/perseorangan/${id}`);
+    },
+    getRiwayatBookingOnline(id, page = 1, search = "") {
+        return ApiService.get(`/riwayat-booking/${id}?page=${page}&s=${search}`);
     }
 };
