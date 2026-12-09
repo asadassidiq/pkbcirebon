@@ -12,8 +12,8 @@ export default {
     updatePerseorangan(id, data) {
         return ApiService.put(`/perseorangan/${id}`, data);
     },
-    getDatakendaraanOnline(id) {
-        return ApiService.get(`/perseorangan/${id}`);
+    getDatakendaraanOnline(id, page = 1, search = "") {
+        return ApiService.get(`/perseorangan/${id}?page=${page}&s=${search}`);
     },
     storeDatakendaraanOnline(data) {
         return ApiService.post(`/perseorangan`, data);

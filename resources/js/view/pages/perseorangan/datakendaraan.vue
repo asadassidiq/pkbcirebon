@@ -19,14 +19,6 @@
                         />
                     </div>
                     <div class="col-sm-6">
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-icon btn-light-success mr-1"
-                            @click="addKendaraan"
-                            title="Tambah data kendaraan"
-                        >
-                            <i class="flaticon2-add"></i>
-                        </button>
                         <a
                             class="btn btn-sm btn-icon btn-light-info  mr-1"
                             @click.prevent="reload"
@@ -52,7 +44,6 @@
                         <th>Plat Nomor</th>
                         <th>Nomor Uji</th>
                         <th>Tanggal Berlaku Uji</th>
-                        <th>Modify</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -61,14 +52,6 @@
                         <td>{{ kendaraan.noregistrasikendaraan }}</td>
                         <td>{{ kendaraan.nouji }}</td>
                         <td>{{ kendaraan.tglberlakuuji ?? '-' }}</td>
-                        <td>
-                            <button class="btn btn-sm btn-icon btn-light-success" @click="editKendaraan(kendaraan)">
-                                <i class="fa fa-edit text-success"></i>
-                            </button>
-                            <button class="btn btn-sm btn-icon btn-light-danger" @click="deleteKendaraan(kendaraan.id)">
-                                <i class="fas fa-trash text-danger"></i>
-                            </button>
-                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -81,7 +64,7 @@
                         v-model="page"
                         :total-rows="kendaraans.total"
                         :per-page="kendaraans.per_page"
-                        aria-controls="perseorangans"
+                        aria-controls="kendaraans"
                         v-if="
                             kendaraans.data &&
                             kendaraans.data.length > 0
@@ -153,6 +136,26 @@ export default {
             kendaraans: state => state.kendaraans,
             newKendaraan: state => state.newKendaraan,
         }),
+
+        page: {
+            get() {
+                return this.$store.state.perseorangan.page;
+            },
+            set(val) {
+                this.$store.commit("perseorangan/SET_PAGE", val);
+            },
+        },
+    },
+    watch: {
+        page() {
+            const id = this.$route && this.$route.params ? this.$route.params.id : null;
+            this.getDatakendaraanOnline(id);
+        },
+        search() {
+            const id = this.$route && this.$route.params ? this.$route.params.id : null;
+            this.$store.commit("perseorangan/SET_SEARCH", this.search);
+            this.getDatakendaraanOnline(id);
+        },
     },
     methods: {
         ...mapMutations("perseorangan", ["CLEAR_KENDARAAN_FORM"]),
@@ -182,7 +185,7 @@ export default {
                     this.reload();
                 });
             } else if (this.status === 'edit') {
-                this.updateKendaraan(this.newKendaraan.uuid).then(() => {
+                this.updateKendaraan(this.newKendaraan.id).then(() => {
                     Swal.fire({
                         icon: "success",
                         title: "Berhasil",
@@ -205,6 +208,11 @@ export default {
                 this.reload();
             });
         },
+        addKendaraan() {
+            this.status = 'add';
+            this.CLEAR_KENDARAAN_FORM();
+            this.openAddModal();
+        },
         deleteKendaraan(id) {
             this.deleteDatakendaraanOnline({ id }).then(() => {
                 Swal.fire({
@@ -214,11 +222,6 @@ export default {
                 });
                 this.reload();
             });
-        },
-        addKendaraan() {
-            this.status = 'add';
-            this.CLEAR_KENDARAAN_FORM();
-            this.openAddModal();
         },
         editKendaraan(kendaraan) {
             this.$store.commit("perseorangan/ASSIGN_KENDARAAN_FORM", kendaraan);

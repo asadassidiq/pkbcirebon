@@ -43,11 +43,21 @@ class UserOnlineRepository
 
     public function getDatakendaraanOnline(string $id)
     {
-        $data = $this->model1->select('datakendaraan_online.id','datakendaraan_online.user_id','datakendaraan_online.noregistrasikendaraan', 'datakendaraan_online.nouji','datakendaraan_online.status','identitaskendaraans.tglberlakuuji')->leftjoin('identitaskendaraans', 'identitaskendaraans.nouji', '=', 'datakendaraan_online.nouji')->where('user_id', $id);
         $search = str_replace("/", "", request()->q);
-        if ($search != '') {
-            $data = $data->where('datakendaraan_online.noregistrasikendaraan', 'LIKE', '%' . $search . '%')
-                        ->orWhere('datakendaraan_online.nouji', 'LIKE', '%' . $search . '%');
+        $user = $this->model->where('uuid', $id)->first();
+        if($user->tipe_akun == 'perseorangan') {
+            $data = $this->model->select('users_pkb.uuid','bookings.nomor_uji as nouji', 'bookings.nomor_polisi as noregistrasikendaraan','identitaskendaraans.tglberlakuuji')->leftjoin('identitaskendaraans', 'identitaskendaraans.nouji', '=', 'bookings.nomor_uji')->where('user_id', $user->id);
+            if ($search != '') {
+                $data = $data->where('bookings.nomor_polisi', 'LIKE', '%' . $search . '%')
+                            ->orWhere('bookings.nomor_uji', 'LIKE', '%' . $search . '%');
+            }
+        } elseif($user->tipe_akun == 'perusahaan') {
+            $data = $this->model1->select('datakendaraan_online.id','datakendaraan_online.user_id','datakendaraan_online.noregistrasikendaraan', 'datakendaraan_online.nouji','datakendaraan_online.status','identitaskendaraans.tglberlakuuji')->leftjoin('identitaskendaraans', 'identitaskendaraans.nouji', '=', 'datakendaraan_online.nouji')->where('user_id', $user->id);
+
+            if ($search != '') {
+                $data = $data->where('datakendaraan_online.noregistrasikendaraan', 'LIKE', '%' . $search . '%')
+                            ->orWhere('datakendaraan_online.nouji', 'LIKE', '%' . $search . '%');
+            }
         }
         return $data->paginate(10);
     }

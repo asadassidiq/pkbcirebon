@@ -37,6 +37,9 @@ export const mutations = {
     SET_PAGE(state, payload) {
         state.page = payload;
     },
+    SET_SEARCH(state, payload) {
+        state.search = payload;
+    },
     ASSIGN_FORM(state, payload) {
         state.perseorangan = {
             uuid: payload.uuid,
@@ -109,7 +112,8 @@ export const actions = {
     },
     getDatakendaraanOnline({ commit, state }, payload) {
         return new Promise((resolve, reject) => {
-            PerseoranganService.getDatakendaraanOnline(payload)
+        let search = typeof state.search != "undefined" ? state.search : "";
+            PerseoranganService.getDatakendaraanOnline(payload, state.page, search)
                 .then(response => {
                     commit("ASSING_DATA_KENDARAAN", response.data.result);
                     resolve(response.data);

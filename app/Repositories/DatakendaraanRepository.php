@@ -887,4 +887,9 @@ class DatakendaraanRepository
           $update->save();
       }
   }
+
+  public function updateCustom($id, $data)
+  {
+      
+  }
 }
