@@ -52,7 +52,7 @@ class UserOnlineRepository
                             ->orWhere('bookings.nomor_uji', 'LIKE', '%' . $search . '%');
             }
         } elseif($user->tipe_akun == 'perusahaan') {
-            $data = $this->model1->select('datakendaraan_online.id','datakendaraan_online.user_id','datakendaraan_online.noregistrasikendaraan', 'datakendaraan_online.nouji','datakendaraan_online.status','identitaskendaraans.tglberlakuuji')->leftjoin('identitaskendaraans', 'identitaskendaraans.nouji', '=', 'datakendaraan_online.nouji')->where('user_id', $user->id);
+            $data = $this->model1->select('datakendaraan_online.id','datakendaraan_online.user_id','datakendaraan_online.noregistrasikendaraan', 'datakendaraan_online.nouji','datakendaraan_online.status','identitaskendaraans.tglberlakuuji')->leftjoin('identitaskendaraans', 'identitaskendaraans.nouji', '=', 'datakendaraan_online.nouji')->where('user_id', $user->uuid);
 
             if ($search != '') {
                 $data = $data->where('datakendaraan_online.noregistrasikendaraan', 'LIKE', '%' . $search . '%')
