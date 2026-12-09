@@ -38,7 +38,7 @@
                                 <th>Nama Akun</th>
                                 <th>No Telp</th>
                                 <th>Email</th>
-                                <th>-</th>
+                                <th>Kendaraan</th>
                                 <th>Modify</th>
                             </tr>
                         </thead>
@@ -53,21 +53,24 @@
                                 <td>{{ perseorangan.telepon }}</td>
                                 <td>{{ perseorangan.email }}</td>
                                 <td>
-                                    <router-link class="btn btn-sm btn-icon btn-light-primary"
+                                    <router-link
+                                        class="btn btn-sm btn-primary mr-2"
                                         :to="{
                                             name: 'perseorangan.datakendaraan',
                                             params: { id: perseorangan.uuid },
                                         }"
                                     >
-                                        <i class="fa fa-edit text-success">kendaraan</i>
+                                        <i class="fa fa-edit mr-1"></i> Kendaraan
                                     </router-link>
-                                    <router-link class="btn btn-sm btn-icon btn-light-primary"
+
+                                    <router-link
+                                        class="btn btn-sm btn-info"
                                         :to="{
                                             name: 'perseorangan.riwayatbooking',
                                             params: { id: perseorangan.uuid },
                                         }"
                                     >
-                                        <i class="fa fa-history text-info">riwayat</i>
+                                        <i class="fa fa-history mr-1"></i> Riwayat
                                     </router-link>
                                 </td>
                                 <td>
