@@ -54,7 +54,7 @@
                                 <td>{{ perseorangan.email }}</td>
                                 <td>
                                     <!-- {{ perseorangan.total_kendaraan ?? 0 }} -->
-                                    <router-link
+                                    <router-link class="btn btn-sm btn-icon btn-light-primary"
                                         :to="{
                                             name: 'perseorangan.datakendaraan',
                                             params: { id: perseorangan.uuid },
@@ -62,7 +62,7 @@
                                     >
                                         <i class="fa fa-edit text-success">kendaraan</i>
                                     </router-link>
-                                    <router-link
+                                    <router-link class="btn btn-sm btn-icon btn-light-primary"
                                         :to="{
                                             name: 'perseorangan.riwayatbooking',
                                             params: { id: perseorangan.uuid },
