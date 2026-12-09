@@ -5,7 +5,7 @@
                 <span class="card-icon">
                     <i class="flaticon2-truck text-primary"></i>
                 </span>
-                <h3 class="card-label">Data Kendaraan - {{ perseorangan.name }}</h3>
+                <h3 class="card-label">Data Riwayat Booking - {{ perseorangan.name }}</h3>
             </div>
 
             <div class="card-toolbar">
@@ -49,13 +49,13 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="(kendaraan, index) in kendaraans.data">
+                    <tr v-for="(riwayat, index) in riwayatBookings.data">
                         <td>{{ index + 1 }}</td>
-                        <td>{{ kendaraan.tanggal}}</td>
-                        <td>{{ kendaraan.jenis_uji }}</td>
-                        <td>{{ kendaraan.noregistrasikendaraan ?? kendaraan.nomor_polisi }}</td>
-                        <td>{{ kendaraan.nouji ?? kendaraan.nomor_uji }}</td>
-                        <td>{{ kendaraan.status }}</td>
+                        <td>{{ riwayat.tanggal}}</td>
+                        <td>{{ riwayat.jenis_uji }}</td>
+                        <td>{{ riwayat.noregistrasikendaraan ?? riwayat.nomor_polisi }}</td>
+                        <td>{{ riwayat.nouji ?? riwayat.nomor_uji }}</td>
+                        <td>{{ riwayat.status }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -66,12 +66,12 @@
                 <div class="overflow-auto">
                     <b-pagination
                         v-model="page"
-                        :total-rows="kendaraans.total"
-                        :per-page="kendaraans.per_page"
-                        aria-controls="kendaraans"
+                        :total-rows="riwayatBookings.total"
+                        :per-page="riwayatBookings.per_page"
+                        aria-controls="riwayatBookings"
                         v-if="
-                            kendaraans.data &&
-                            kendaraans.data.length > 0
+                            riwayatBookings.data &&
+                            riwayatBookings.data.length > 0
                         "
                     ></b-pagination>
                 </div>
@@ -102,7 +102,7 @@ export default {
         ...mapState(["errors"]),
         ...mapState("perseorangan", {
             perseorangan: state => state.perseorangan,
-            kendaraans: state => state.kendaraans,
+            riwayatBookings: state => state.riwayatBookings,
         }),
 
         page: {
