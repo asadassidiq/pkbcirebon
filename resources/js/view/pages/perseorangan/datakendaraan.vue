@@ -126,7 +126,7 @@ export default {
         const id = this.$route && this.$route.params ? this.$route.params.id : null;
         if (id) {
             this.getDatakendaraanOnline(id);
-            this.editPerusahaan(id);
+            this.editPerseorangan(id);
         }
     },
     computed: {
@@ -159,7 +159,7 @@ export default {
     },
     methods: {
         ...mapMutations("perseorangan", ["CLEAR_KENDARAAN_FORM"]),
-        ...mapActions("perseorangan", ["getDatakendaraanOnline", "storeDatakendaraanOnline", "updateDatakendaraanOnline","editPerusahaan","deleteDatakendaraanOnline"]),
+        ...mapActions("perseorangan", ["getDatakendaraanOnline", "storeDatakendaraanOnline", "updateDatakendaraanOnline","editPerseorangan","deleteDatakendaraanOnline"]),
         reload() {
             const id = this.$route && this.$route.params ? this.$route.params.id : null;
             if (id) {
