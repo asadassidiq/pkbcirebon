@@ -50,10 +50,10 @@ class LaporanController extends Controller
         $tidaklulus = Pendaftaran::leftJoin('laikjalan', 'laikjalan.pendaftaran_id', '=', 'pendaftarans.id')->where('tglpendaftaran', $tgl)->whereIn('kodepenerbitans_id', ['1', '2','3','4', '5', '6'])->where('statuslulusuji', '0')->count();
 
         $pemakaianbuku = array(
-            'baru'   => Pendaftaran::leftJoin('datarfid', 'datarfid.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $tgl)->whereIn('kodepenerbitans_id', ['1', '2', '5', '6'])->where('rfid_tid', '!=','')->count(),
-            'perpanjangan'   => Pendaftaran::leftJoin('datarfid', 'datarfid.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $tgl)->where('kodepenerbitans_id', '2')->where('rfid_tid','')->count(),
-            'rusak'  => Pendaftaran::leftJoin('datarfid', 'datarfid.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $tgl)->where('kodepenerbitans_id', '3')->where('rfid_tid', '!=','')->count(),
-            'hilang' => Pendaftaran::leftJoin('datarfid', 'datarfid.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $tgl)->where('kodepenerbitans_id', '4')->where('rfid_tid', '!=','')->count(),
+            'baru'   => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $tgl)->where('perso','1')->count(),
+            'perpanjangan'   => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $tgl)->where('perso','0')->count(),
+            'rusak'  => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $tgl)->where('kodepenerbitans_id', '3')->where('perso', '1')->count(),
+            'hilang' => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $tgl)->where('kodepenerbitans_id', '4')->where('perso', '1')->count(),
         );
 
         // $jeniskendaraan = Jenis::all();
