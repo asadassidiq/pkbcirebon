@@ -85,12 +85,25 @@
             border-collapse: collapse;
         }
 
+        .table-auto-fit {
+            table-layout: fixed;
+            font-size: 6.5pt;
+        }
+
         .table-bordered th,
         .table-bordered td {
             border: 1px solid #000;
             padding: 6px;
             text-align: left;
             vertical-align: top;
+        }
+
+        .table-auto-fit th,
+        .table-auto-fit td {
+            padding: 2px 3px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         .text-center { text-align: center; }
@@ -126,7 +139,7 @@
         <h3 style="margin:1;padding:1">{{ $tglprint }}</h3>
 </header>
 <div class="content">
-    <table class="table table-bordered ">
+    <table class="table table-bordered table-auto-fit">
         <thead>
             <tr>
                 <th scope="col">NO</th>
