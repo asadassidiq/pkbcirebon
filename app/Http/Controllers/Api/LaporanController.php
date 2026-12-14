@@ -130,7 +130,7 @@ class LaporanController extends Controller
             'logokab'  => $logokab,
         ];
         $pdf = PDF::loadView('cetak.harian.laporan', $data);
-        $pdf->setPaper('A4', 'landscape');
+        $pdf->setPaper([0, 0, 935.43, 595.28]);
         return $pdf->stream('Laporan Harian.pdf')->header('Content-Type','application/pdf');
     }
 
