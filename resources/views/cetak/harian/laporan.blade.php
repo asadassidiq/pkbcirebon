@@ -5,7 +5,7 @@
     <title>Laporan Harian</title>
     <style>
         @page {
-            size: A4;
+            size: 935.43px 595.28px;
             size: landscape;
             margin: 0.2cm 0.2cm 0cm 0.2cm;
         }
