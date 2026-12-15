@@ -113,6 +113,7 @@ class LaporanController extends Controller
         ");
 
         $totaljenis = (array) $query->first();
+        dd($totaljenis);
 
         $jenispelayanan = kodepenerbitan::all();
 
