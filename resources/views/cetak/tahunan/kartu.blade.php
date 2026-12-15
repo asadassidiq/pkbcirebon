@@ -146,20 +146,20 @@
             <tr>
                 <th scope="row">{{ $i++ }}</th>
                 <td>{{ $data['tgl'] }}</td>
-                <td>{{ $data['baru'] }}</td>
-                <td>{{ $data['perpanjangan'] }}</td>
-                <td>{{ $data['rusak'] }}</td>
-                <td>{{ $data['hilang'] }}</td>
+                <td class="text-center">{{ $data['baru'] }}</td>
+                <td class="text-center">{{ $data['perpanjangan'] }}</td>
+                <td class="text-center">{{ $data['rusak'] }}</td>
+                <td class="text-center">{{ $data['hilang'] }}</td>
                 <td></td>
             </tr>
             @php $i++; @endphp
             @endforeach
             <tr>
                 <td colspan="2" style="text-align:center">TOTAL</td>
-                <td>{{ array_sum(array_column($data, 'baru')) }}</td>
-                <td>{{ array_sum(array_column($data, 'perpanjangan')) }}</td>
-                <td>{{ array_sum(array_column($data, 'rusak')) }}</td>
-                <td>{{ array_sum(array_column($data, 'hilang')) }}</td>
+                <td class="text-center">{{ array_sum(array_column($data, 'baru')) }}</td>
+                <td class="text-center">{{ array_sum(array_column($data, 'perpanjangan')) }}</td>
+                <td class="text-center">{{ array_sum(array_column($data, 'rusak')) }}</td>
+                <td class="text-center">{{ array_sum(array_column($data, 'hilang')) }}</td>
                 <td></td>
             </tr>
         </tbody>
