@@ -602,6 +602,7 @@ class LaporanController extends Controller
         $data = array();
         foreach ($bulan as $dt) {
             $pemakaianbuku = array(
+                'tgl' => strtoupper($this->utils->bulan($dt)),
                 'baru'   => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->whereMonth('tglpendaftaran', $dt)->whereYear('tglpendaftaran', $tahun)->where('perso','1')->count(),
                 'perpanjangan'   => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->whereMonth('tglpendaftaran', $dt)->whereYear('tglpendaftaran', $tahun)->where('perso','0')->count(),
                 'rusak'  => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->whereMonth('tglpendaftaran', $dt)->whereYear('tglpendaftaran', $tahun)->where('kodepenerbitans_id', '3')->where('perso', '1')->count(),
