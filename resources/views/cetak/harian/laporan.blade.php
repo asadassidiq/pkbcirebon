@@ -139,10 +139,6 @@
         <h3 style="margin:1;padding:1">{{ $tglprint }}</h3>
 </header>
 <div class="content">
-
-    @php
-        {{ $totaljenis->mobil10 }}
-    @endphp
     <table class="table table-bordered table-auto-fit">
         <thead>
             <tr>
