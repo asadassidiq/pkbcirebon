@@ -658,8 +658,8 @@ class LaporanController extends Controller
         $bulan = array('1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12');
         $data = array();
         foreach ($bulan as $dt) {
-            $kwbusblm = TamanKendaraan::whereMonth('tglpendaftaran', $dt)->whereYear('tglpendaftaran', $tahun-1)->orderBy('tanggal','DESC')->first();
-            $kwbu = TamanKendaraan::whereMonth('tglpendaftaran', $dt)->whereYear('tglpendaftaran', $tahun)->orderBy('tanggal','DESC')->first();
+            $kwbusblm = TamanKendaraan::whereMonth('tanggal', $dt)->whereYear('tanggal', $tahun-1)->orderBy('tanggal','DESC')->first();
+            $kwbu = TamanKendaraan::whereMonth('tanggal', $dt)->whereYear('tanggal', $tahun)->orderBy('tanggal','DESC')->first();
             if($kwbu){
                 $kwbu = $kwbu->total;
             }else{
@@ -731,6 +731,4 @@ class LaporanController extends Controller
         $pdf->setPaper('A4', 'landscape');
         return $pdf->stream('Laporan Bulanan Jenis Kendaraan.pdf')->header('Content-Type','application/pdf');
     }
-
-
 }
