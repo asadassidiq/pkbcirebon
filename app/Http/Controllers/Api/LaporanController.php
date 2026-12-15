@@ -112,8 +112,8 @@ class LaporanController extends Controller
             SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%CONCRETEPUMP%' THEN 1 ELSE 0 END) AS mobil39
         ");
 
-        $totaljenis = (array) $query->first();
-        dd($totaljenis['mobil10']);
+        $totaljenis = $query->first();
+        dd($totaljenis->mobil10);
 
         $jenispelayanan = kodepenerbitan::all();
 
