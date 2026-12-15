@@ -57,47 +57,63 @@ class LaporanController extends Controller
         );
 
         // $jeniskendaraan = Jenis::all();
-        $totaljenis = array(
-            'mobil1' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL PENUMPANG SEDAN')->count(),
-            'mobil2' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL PENUMPANG BUKAN SEDAN')->count(),
-            'mobil3' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL BUS KECIL')->count(),
-            'mobil4' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL BUS SEDANG')->count(),
-            'mobil5' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL BUS BESAR')->count(),
-            'mobil6' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL BUS MAXI')->count(),
-            'mobil7' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL BUS GANDENG')->count(),
-            'mobil8' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL BUS TEMPEL')->count(),
-            'mobil9' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL BUS TINGKAT')->count(),
-            'mobil10' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'.'PICK UP'.'%')->count(),
-            'mobil11' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'DOUBLE CABIN'.'%')->count(),
-            'mobil12' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'LIGHT TRUCK'. '%')->count(),
-            'mobil13' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'DUMP TRUCK'. '%')->count(),
-            'mobil14' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'LOST BAK', '%')->count(),
-            'mobil15' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'CAR CARRIER'. '%')->count(),
-            'mobil16' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'PICK UP BOX', '%')->count(),
-            'mobil17' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'PICK UP RANGKA'. '%')->count(),
-            'mobil18' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis', 'like', '%'.'LIGHT TRUCK BOX'.'%')->count(),
-            'mobil19' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'BLIND VAN'.'%')->count(),
-            'mobil20' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'DELIVERY VAN'. '%')->count(),
-            'mobil21' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL TANGKI')->count(),
-            'mobil22' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'MOBIL PENARIK')->count(),
-            'mobil23' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KERETA GANDENG BAK TERBUKA')->count(),
-            'mobil24' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KERETA GANDENG BAK TERTUTUP')->count(),
-            'mobil25' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KERETA GANDENG TANGKI')->count(),
-            'mobil26' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KERETA TEMPELAN BAK TERBUKA')->count(),
-            'mobil27' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KERETA TEMPELAN BAK TERTUTUP')->count(),
-            'mobil28' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KERETA TEMPELAN TANGKI')->count(),
-            'mobil29' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KENDARAAN BERMOTOR RODA TIGA ANGKUTAN BARANG BAK MUATAN TERBUKA')->count(),
-            'mobil30' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KENDARAAN BERMOTOR RODA TIGA ANGKUTAN BARANG BAK MUATAN TERTUTUP')->count(),
-            'mobil31' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KENDARAAN BERMOTOR RODA TIGA ANGKUTAN PENUMPANG')->count(),
-            'mobil32' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('jenis', 'KENDARAAN BERMOTOR RODA TIGA ANGKUTAN BARANG TANGKI')->count(),
-            'mobil33' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'.  'AMBULANCE'.'%')->count(),
-            'mobil34' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'.  'DAMKAR'.'%')->count(),
-            'mobil35' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'. 'ARM ROLL'.'%')->count(),
-            'mobil36' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'.  'DEREK'.'%')->count(),
-            'mobil37' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'.  'FLAT DECK'.'%')->count(),
-            'mobil38' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'.  'MIXER'.'%')->count(),
-            'mobil39' => Pendaftaran::leftJoin('identitaskendaraans', 'identitaskendaraans.id', '=', 'pendaftarans.identitaskendaraan_id')->where('tglpendaftaran', $tgl)->where('subjenis','like', '%'.  'CONCRETEPUMP'.'%')->count(),
-        );
+        
+
+        $query = Pendaftaran::leftJoin(
+            'identitaskendaraans',
+            'identitaskendaraans.id',
+            '=',
+            'pendaftarans.identitaskendaraan_id'
+        )
+        ->where('pendaftarans.tglpendaftaran', $tgl)
+        ->selectRaw("
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL PENUMPANG SEDAN' THEN 1 ELSE 0 END) AS mobil1,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL PENUMPANG BUKAN SEDAN' THEN 1 ELSE 0 END) AS mobil2,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL BUS KECIL' THEN 1 ELSE 0 END) AS mobil3,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL BUS SEDANG' THEN 1 ELSE 0 END) AS mobil4,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL BUS BESAR' THEN 1 ELSE 0 END) AS mobil5,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL BUS MAXI' THEN 1 ELSE 0 END) AS mobil6,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL BUS GANDENG' THEN 1 ELSE 0 END) AS mobil7,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL BUS TEMPEL' THEN 1 ELSE 0 END) AS mobil8,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL BUS TINGKAT' THEN 1 ELSE 0 END) AS mobil9,
+
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%PICK UP%' THEN 1 ELSE 0 END) AS mobil10,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%DOUBLE CABIN%' THEN 1 ELSE 0 END) AS mobil11,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%LIGHT TRUCK%' THEN 1 ELSE 0 END) AS mobil12,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%DUMP TRUCK%' THEN 1 ELSE 0 END) AS mobil13,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%LOST BAK%' THEN 1 ELSE 0 END) AS mobil14,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%CAR CARRIER%' THEN 1 ELSE 0 END) AS mobil15,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%PICK UP BOX%' THEN 1 ELSE 0 END) AS mobil16,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%PICK UP RANGKA%' THEN 1 ELSE 0 END) AS mobil17,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%LIGHT TRUCK BOX%' THEN 1 ELSE 0 END) AS mobil18,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%BLIND VAN%' THEN 1 ELSE 0 END) AS mobil19,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%DELIVERY VAN%' THEN 1 ELSE 0 END) AS mobil20,
+
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL TANGKI' THEN 1 ELSE 0 END) AS mobil21,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'MOBIL PENARIK' THEN 1 ELSE 0 END) AS mobil22,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KERETA GANDENG BAK TERBUKA' THEN 1 ELSE 0 END) AS mobil23,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KERETA GANDENG BAK TERTUTUP' THEN 1 ELSE 0 END) AS mobil24,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KERETA GANDENG TANGKI' THEN 1 ELSE 0 END) AS mobil25,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KERETA TEMPELAN BAK TERBUKA' THEN 1 ELSE 0 END) AS mobil26,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KERETA TEMPELAN BAK TERTUTUP' THEN 1 ELSE 0 END) AS mobil27,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KERETA TEMPELAN TANGKI' THEN 1 ELSE 0 END) AS mobil28,
+
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KENDARAAN BERMOTOR RODA TIGA ANGKUTAN BARANG BAK MUATAN TERBUKA' THEN 1 ELSE 0 END) AS mobil29,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KENDARAAN BERMOTOR RODA TIGA ANGKUTAN BARANG BAK MUATAN TERTUTUP' THEN 1 ELSE 0 END) AS mobil30,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KENDARAAN BERMOTOR RODA TIGA ANGKUTAN PENUMPANG' THEN 1 ELSE 0 END) AS mobil31,
+            SUM(CASE WHEN identitaskendaraans.jenis = 'KENDARAAN BERMOTOR RODA TIGA ANGKUTAN BARANG TANGKI' THEN 1 ELSE 0 END) AS mobil32,
+
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%AMBULANCE%' THEN 1 ELSE 0 END) AS mobil33,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%DAMKAR%' THEN 1 ELSE 0 END) AS mobil34,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%ARM ROLL%' THEN 1 ELSE 0 END) AS mobil35,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%DEREK%' THEN 1 ELSE 0 END) AS mobil36,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%FLAT DECK%' THEN 1 ELSE 0 END) AS mobil37,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%MIXER%' THEN 1 ELSE 0 END) AS mobil38,
+            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%CONCRETEPUMP%' THEN 1 ELSE 0 END) AS mobil39
+        ");
+
+        $totaljenis = (array) $query->first();
+
 
         $jenispelayanan = kodepenerbitan::all();
 
