@@ -93,7 +93,7 @@ export default {
     watch: {},
     methods: {
         printLaporan() {
-            this.tgl = moment(this.tgl).format("YYYY-MM");
+            this.tgl = moment(this.tgl).format("YYYY");
             if(this.dataLaporan == 'jenis1')
             {
                 window.open("/cetak/" + this.tgl + '/'+'jenistahunan'+'?k=1', "_blank");
