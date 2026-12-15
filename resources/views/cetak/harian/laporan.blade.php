@@ -139,10 +139,10 @@
         <h3 style="margin:1;padding:1">{{ $tglprint }}</h3>
 </header>
 <div class="content">
-
+{{-- 
     @php
         dd($totaljenis);
-    @endphp
+    @endphp --}}
     <table class="table table-bordered table-auto-fit">
         <thead>
             <tr>
@@ -226,7 +226,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                    @foreach ($jenispelayanan as $data) 
+                    @foreach ($totaljenispelayanan as $data) 
                     <tr>
                         <td>{{ $data['jenispelayanan']  }}</td>
                         <td>{{ $data['jumlah'] }}</td>
@@ -311,77 +311,77 @@
                         <tr>
                             <td rowspan="2">MOBIL PNP</td>
                             <td>MOBIL PNP SEDAN</td>
-                            <td>{{ $jenis['mobil1'] ?? 0 }}</td>
+                            <td>{{ $totaljenis['mobil1'] ?? 0 }}</td>
                         </tr>
                         <tr>
                             <td>MOBIL PNP BUKAN SEDAN</td>
-                            <td>{{ $jenis['mobil2'] ?? 0 }}</td>
+                            <td>{{ $totaljenis['mobil2'] ?? 0 }}</td>
                         </tr>
 
                         <!-- MOBIL BUS -->
                         <tr>
                             <td rowspan="7">MOBIL BUS</td>
-                            <td>B.KECIL</td><td>{{ $jenis['mobil3'] ?? 0 }}</td>
+                            <td>B.KECIL</td><td>{{ $totaljenis['mobil3'] ?? 0 }}</td>
                         </tr>
-                        <tr><td>B.SEDANG</td><td>{{ $jenis['mobil4'] ?? 0 }}</td></tr>
-                        <tr><td>B.BESAR</td><td>{{ $jenis['mobil5'] ?? 0 }}</td></tr>
-                        <tr><td>B.MAXI</td><td>{{ $jenis['mobil6'] ?? 0 }}</td></tr>
-                        <tr><td>B.GANDENG</td><td>{{ $jenis['mobil7'] ?? 0 }}</td></tr>
-                        <tr><td>B.TEMPEL</td><td>{{ $jenis['mobil8'] ?? 0 }}</td></tr>
-                        <tr><td>B.TINGKAT</td><td>{{ $jenis['mobil9'] ?? 0 }}</td></tr>
+                        <tr><td>B.SEDANG</td><td>{{ $totaljenis['mobil4'] ?? 0 }}</td></tr>
+                        <tr><td>B.BESAR</td><td>{{ $totaljenis['mobil5'] ?? 0 }}</td></tr>
+                        <tr><td>B.MAXI</td><td>{{ $totaljenis['mobil6'] ?? 0 }}</td></tr>
+                        <tr><td>B.GANDENG</td><td>{{ $totaljenis['mobil7'] ?? 0 }}</td></tr>
+                        <tr><td>B.TEMPEL</td><td>{{ $totaljenis['mobil8'] ?? 0 }}</td></tr>
+                        <tr><td>B.TINGKAT</td><td>{{ $totaljenis['mobil9'] ?? 0 }}</td></tr>
 
                         <!-- MOBIL BARANG BAK TERBUKA -->
                         <tr>
                             <td rowspan="6">MOBIL BARANG BAK TERBUKA</td>
-                            <td>P.UP</td><td>{{ $jenis['mobil10'] ?? 0 }}</td>
+                            <td>P.UP</td><td>{{ $totaljenis['mobil10'] ?? 0 }}</td>
                         </tr>
-                        <tr><td>DOUBLE CABIN</td><td>{{ $jenis['mobil11'] ?? 0 }}</td></tr>
-                        <tr><td>L.TRUCK</td><td>{{ $jenis['mobil12'] ?? 0 }}</td></tr>
-                        <tr><td>DUMP TRUCK</td><td>{{ $jenis['mobil13'] ?? 0 }}</td></tr>
-                        <tr><td>LOST BAK</td><td>{{ $jenis['mobil14'] ?? 0 }}</td></tr>
-                        <tr><td>CAR CARRIER</td><td>{{ $jenis['mobil15'] ?? 0 }}</td></tr>
+                        <tr><td>DOUBLE CABIN</td><td>{{ $totaljenis['mobil11'] ?? 0 }}</td></tr>
+                        <tr><td>L.TRUCK</td><td>{{ $totaljenis['mobil12'] ?? 0 }}</td></tr>
+                        <tr><td>DUMP TRUCK</td><td>{{ $totaljenis['mobil13'] ?? 0 }}</td></tr>
+                        <tr><td>LOST BAK</td><td>{{ $totaljenis['mobil14'] ?? 0 }}</td></tr>
+                        <tr><td>CAR CARRIER</td><td>{{ $totaljenis['mobil15'] ?? 0 }}</td></tr>
 
                         <!-- MOBIL BARANG BAK TERTUTUP -->
                         <tr>
                             <td rowspan="5">MOBIL BARANG BAK TERTUTUP</td>
-                            <td>P.UP BOX</td><td>{{ $jenis['mobil16'] ?? 0 }}</td>
+                            <td>P.UP BOX</td><td>{{ $totaljenis['mobil16'] ?? 0 }}</td>
                         </tr>
-                        <tr><td>P.UP RANGKA</td><td>{{ $jenis['mobil17'] ?? 0 }}</td></tr>
-                        <tr><td>L.TRUCK BOX</td><td>{{ $jenis['mobil18'] ?? 0 }}</td></tr>
-                        <tr><td>BLIND VAN</td><td>{{ $jenis['mobil19'] ?? 0 }}</td></tr>
-                        <tr><td>DELIVERY VAN</td><td>{{ $jenis['mobil20'] ?? 0 }}</td></tr>
+                        <tr><td>P.UP RANGKA</td><td>{{ $totaljenis['mobil17'] ?? 0 }}</td></tr>
+                        <tr><td>L.TRUCK BOX</td><td>{{ $totaljenis['mobil18'] ?? 0 }}</td></tr>
+                        <tr><td>BLIND VAN</td><td>{{ $totaljenis['mobil19'] ?? 0 }}</td></tr>
+                        <tr><td>DELIVERY VAN</td><td>{{ $totaljenis['mobil20'] ?? 0 }}</td></tr>
 
                         <!-- MOBIL TANGKI -->
-                        <tr><td>MOBIL TANGKI</td><td></td><td>{{ $jenis['mobil21'] ?? 0 }}</td></tr>
+                        <tr><td>MOBIL TANGKI</td><td></td><td>{{ $totaljenis['mobil21'] ?? 0 }}</td></tr>
 
                         <!-- MOBIL PENARIK -->
-                        <tr><td>MOBIL PENARIK</td><td></td><td>{{ $jenis['mobil22'] ?? 0 }}</td></tr>
+                        <tr><td>MOBIL PENARIK</td><td></td><td>{{ $totaljenis['mobil22'] ?? 0 }}</td></tr>
 
                         <!-- KERETA -->
-                        <tr><td>KERETA GANDENG BAK TERBUKA</td><td></td><td>{{ $jenis['mobil23'] ?? 0 }}</td></tr>
-                        <tr><td>KERETA GANDENG BAK TERTUTUP</td><td></td><td>{{ $jenis['mobil24'] ?? 0 }}</td></tr>
-                        <tr><td>KERETA GANDENG TANGKI</td><td></td><td>{{ $jenis['mobil25'] ?? 0 }}</td></tr>
-                        <tr><td>KERETA TEMPELAN BAK TERBUKA</td><td></td><td>{{ $jenis['mobil26'] ?? 0 }}</td></tr>
-                        <tr><td>KERETA TEMPELAN BAK TERTUTUP</td><td></td><td>{{ $jenis['mobil27'] ?? 0 }}</td></tr>
-                        <tr><td>KERETA TEMPELAN TANGKI</td><td></td><td>{{ $jenis['mobil28'] ?? 0 }}</td></tr>
+                        <tr><td>KERETA GANDENG BAK TERBUKA</td><td></td><td>{{ $totaljenis['mobil23'] ?? 0 }}</td></tr>
+                        <tr><td>KERETA GANDENG BAK TERTUTUP</td><td></td><td>{{ $totaljenis['mobil24'] ?? 0 }}</td></tr>
+                        <tr><td>KERETA GANDENG TANGKI</td><td></td><td>{{ $totaljenis['mobil25'] ?? 0 }}</td></tr>
+                        <tr><td>KERETA TEMPELAN BAK TERBUKA</td><td></td><td>{{ $totaljenis['mobil26'] ?? 0 }}</td></tr>
+                        <tr><td>KERETA TEMPELAN BAK TERTUTUP</td><td></td><td>{{ $totaljenis['mobil27'] ?? 0 }}</td></tr>
+                        <tr><td>KERETA TEMPELAN TANGKI</td><td></td><td>{{ $totaljenis['mobil28'] ?? 0 }}</td></tr>
 
                         <!-- KB RODA TIGA -->
-                        <tr><td>KB Roda Tiga Angkutan Barang Bak Muatan Terbuka</td><td></td><td>{{ $jenis['mobil29'] ?? 0 }}</td></tr>
-                        <tr><td>KB Roda Tiga Angkutan Barang Bak Muatan Tertutup</td><td></td><td>{{ $jenis['mobil30'] ?? 0 }}</td></tr>
-                        <tr><td>KB Roda Tiga Angkutan Penumpang</td><td></td><td>{{ $jenis['mobil31'] ?? 0 }}</td></tr>
-                        <tr><td>KB Roda Tiga Angkutan Barang Tangki</td><td></td><td>{{ $jenis['mobil32'] ?? 0 }}</td></tr>
+                        <tr><td>KB Roda Tiga Angkutan Barang Bak Muatan Terbuka</td><td></td><td>{{ $totaljenis['mobil29'] ?? 0 }}</td></tr>
+                        <tr><td>KB Roda Tiga Angkutan Barang Bak Muatan Tertutup</td><td></td><td>{{ $totaljenis['mobil30'] ?? 0 }}</td></tr>
+                        <tr><td>KB Roda Tiga Angkutan Penumpang</td><td></td><td>{{ $totaljenis['mobil31'] ?? 0 }}</td></tr>
+                        <tr><td>KB Roda Tiga Angkutan Barang Tangki</td><td></td><td>{{ $totaljenis['mobil32'] ?? 0 }}</td></tr>
 
                         <!-- KENDARAAN KHUSUS -->
                         <tr>
                             <td rowspan="7">KENDARAAN KHUSUS</td>
-                            <td>AMBULANCE</td><td>{{ $jenis['mobil33'] ?? 0 }}</td>
+                            <td>AMBULANCE</td><td>{{ $totaljenis['mobil33'] ?? 0 }}</td>
                         </tr>
-                        <tr><td>DAMKAR</td><td>{{ $jenis['mobil34'] ?? 0 }}</td></tr>
-                        <tr><td>ARM ROLL</td><td>{{ $jenis['mobil35'] ?? 0 }}</td></tr>
-                        <tr><td>DEREK</td><td>{{ $jenis['mobil36'] ?? 0 }}</td></tr>
-                        <tr><td>FLAT DECK</td><td>{{ $jenis['mobil37'] ?? 0 }}</td></tr>
-                        <tr><td>MIXER</td><td>{{ $jenis['mobil38'] ?? 0 }}</td></tr>
-                        <tr><td>CONCREEDPUMP</td><td>{{ $jenis['mobil39'] ?? 0 }}</td></tr>
+                        <tr><td>DAMKAR</td><td>{{ $totaljenis['mobil34'] ?? 0 }}</td></tr>
+                        <tr><td>ARM ROLL</td><td>{{ $totaljenis['mobil35'] ?? 0 }}</td></tr>
+                        <tr><td>DEREK</td><td>{{ $totaljenis['mobil36'] ?? 0 }}</td></tr>
+                        <tr><td>FLAT DECK</td><td>{{ $totaljenis['mobil37'] ?? 0 }}</td></tr>
+                        <tr><td>MIXER</td><td>{{ $totaljenis['mobil38'] ?? 0 }}</td></tr>
+                        <tr><td>CONCREEDPUMP</td><td>{{ $totaljenis['mobil39'] ?? 0 }}</td></tr>
                     </tbody>
                 </table>
             </td>
