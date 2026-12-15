@@ -141,7 +141,7 @@
             </tr>
         </thead>
         <tbody>
-            @php $i=1; dd($data->tgl); @endphp
+            @php $i=1; dd($data->toArray()); @endphp
             @foreach ($data as $data) 
             <tr>
                 <th scope="row">{{ $i++ }}</th>
