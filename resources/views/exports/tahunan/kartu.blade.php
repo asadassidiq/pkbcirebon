@@ -24,26 +24,33 @@
             <th scope="col">RUSAK</th>
             <th scope="col">HILANG</th>
         </tr>
-        @php $i=1
-        @endphp
+        @php $i=1; $baru=0; $perpanjangan=0; $rusak=0; $hilang=0; @endphp
         @foreach ($data as $data) 
         <tr>
             <th scope="row">{{ $i }}</th>
-            <td>{{ $data->baru }}</td>
-            <td>{{ $data->perpanjangan }}</td>
-            <td>{{ $data->rusak }}</td>
-            <td>{{ $data->hilang }}</td>
+            <td>{{ $data['tgl'] }}</td>
+            <td>{{ $data['baru'] }}</td>
+            <td>{{ $data['perpanjangan'] }}</td>
+            <td>{{ $data['rusak'] }}</td>
+            <td>{{ $data['hilang'] }}</td>
             <td></td>
         </tr>
-        <tr>
-            <td colspan="2">TOTAL</td>
-            <td>{{ $data->sum('baru') }}</td>
-            <td>{{ $data->sum('perpanjangan') }}</td>
-            <td>{{ $data->sum('rusak') }}</td>
-            <td>{{ $data->sum('hilang') }}</td>
-        </tr>
-        @php $i++
+        @php 
+            $i++;
+            $baru += $data['baru'];
+            $perpanjangan += $data['perpanjangan'];
+            $rusak += $data['rusak'];
+            $hilang += $data['hilang'];
         @endphp
         @endforeach
+
+        <tr>
+            <td colspan="2">TOTAL</td>
+            <td>{{ $baru }}</td>
+            <td>{{ $perpanjangan }}</td>
+            <td>{{ $rusak }}</td>
+            <td>{{ $hilang }}</td>
+            <td></td>
+        </tr>
     </tbody>
 </table>
