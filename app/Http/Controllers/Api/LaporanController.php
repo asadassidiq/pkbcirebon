@@ -80,7 +80,7 @@ class LaporanController extends Controller
             SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%PICK UP%' THEN 1 ELSE 0 END) AS mobil10,
             SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%DOUBLE CABIN%' THEN 1 ELSE 0 END) AS mobil11,
             SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%LIGHT TRUCK%' THEN 1 ELSE 0 END) AS mobil12,
-            SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%DUMP TRUCK%' THEN 1 ELSE 0 END) AS mobil13,
+            SUM(CASE WHEN UPPER(TRIM(identitaskendaraans.subjenis)) LIKE '%DUMP%TRUCK%' THEN 1 ELSE 0 END) AS mobil13,
             SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%LOST BAK%' THEN 1 ELSE 0 END) AS mobil14,
             SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%CAR CARRIER%' THEN 1 ELSE 0 END) AS mobil15,
             SUM(CASE WHEN identitaskendaraans.subjenis LIKE '%PICK UP BOX%' THEN 1 ELSE 0 END) AS mobil16,
