@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Exports\Bulanan;
+namespace App\Exports\Tahunan;
 
 use App\Models\Pendaftaran;
 use Maatwebsite\Excel\Concerns\Exportable;
