@@ -141,8 +141,7 @@
             </tr>
         </thead>
         <tbody>
-            @php $i=1
-            @endphp
+            @php $i=1; dd($data); @endphp
             @foreach ($data as $data) 
             <tr>
                 <th scope="row">{{ $i++ }}</th>
@@ -153,15 +152,14 @@
                 <td>{{ $data->hilang }}</td>
                 <td></td>
             </tr>
-            @php $i++
-            @endphp
+            @php $i++; @endphp
             @endforeach
             <tr>
                 <td colspan="2" style="text-align:center">TOTAL</td>
-                <td>{{ $kendaraan->sum('baru') }}</td>
-                <td>{{ $kendaraan->sum('perpanjangan') }}</td>
-                <td>{{ $kendaraan->sum('rusak') }}</td>
-                <td>{{ $kendaraan->sum('hilang') }}</td>
+                <td>{{ $data->sum('baru') }}</td>
+                <td>{{ $data->sum('perpanjangan') }}</td>
+                <td>{{ $data->sum('rusak') }}</td>
+                <td>{{ $data->sum('hilang') }}</td>
                 <td></td>
             </tr>
         </tbody>
