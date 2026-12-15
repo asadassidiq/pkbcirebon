@@ -226,7 +226,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                    @foreach ($totaljenispelayanan as $data) 
+                    @foreach ($jenispelayanan as $data) 
                     <tr>
                         <td>{{ $data['jenispelayanan']  }}</td>
                         <td>{{ $data['jumlah'] }}</td>
