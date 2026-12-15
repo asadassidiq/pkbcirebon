@@ -48,6 +48,9 @@ Route::group(['namespace' => 'App\\Http\\Controllers\\Api'], function () {
 		Route::get('/{tgl}/pelayanantriwulan', 'LaporanController@printtriwulanpelayanan');
 		Route::get('/{tgl}/kartutriwulan', 'LaporanController@printtriwulankartu');
 		Route::get('/{tgl}/jenistriwulan', 'LaporanController@printtriwulanjeniskendaraan');
+		Route::get('/{tgl}/pelayanantahunan', 'LaporanController@printtahunanpelayanan');
+		Route::get('/{tgl}/kartutahunan', 'LaporanController@printtahunankartu');
+		Route::get('/{tgl}/jenistahunan', 'LaporanController@printtahunanjeniskendaraan');
 	});
 
 	Route::group(['prefix' => 'arsip'], function () {
@@ -62,6 +65,9 @@ Route::group(['namespace' => 'App\\Http\\Controllers\\Api'], function () {
 		Route::get('/{tgl}/kartutriwulan', 'LaporanExportsController@KartuTriwulan');
 		Route::get('/{tgl}/pelayanantriwulan', 'LaporanExportsController@PelayananTriwulan');
 		Route::get('/{tgl}/jenistriwulan', 'LaporanExportsController@JenisKendaraanTriwulan');
+		Route::get('/{tgl}/pelayanantahunan', 'LaporanExportsController@PelayananTahunan');
+		Route::get('/{tgl}/kartutahunan', 'LaporanExportsController@KartuTahunan');
+		Route::get('/{tgl}/jenistahunan', 'LaporanExportsController@JenisKendaraanTahunan');
 	});
 });
 

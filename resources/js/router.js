@@ -476,6 +476,11 @@ export default new Router({
               component: () => import("@/view/pages/cetak/laporan/Quarterly.vue"),
             },
             {
+              path: "tahunan",
+              name: "laporan.tahunan",
+              component: () => import("@/view/pages/cetak/laporan/Yearly.vue"),
+            },
+            {
               path: "all",
               name: "laporan.all",
               component: () => import("@/view/pages/cetak/laporan/Fields.vue"),

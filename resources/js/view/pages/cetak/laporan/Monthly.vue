@@ -8,7 +8,7 @@
                             <h4>Bulanan</h4>
                         </div>
                         <div class="col-4">
-                            <label>Pilih Tanggal</label>
+                            <label>Pilih Bulan</label>
                             <datepicker
                                 input-class="form-control"
                                 v-model="tgl"
