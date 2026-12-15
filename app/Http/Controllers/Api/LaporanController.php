@@ -138,7 +138,7 @@ class LaporanController extends Controller
             'tidakumum' => $tidakumum,
             'lulus' => $lulus,
             'tidaklulus' => $tidaklulus,
-            'jenis' => $totaljenis->getAttributes(),
+            'totaljenis' => $totaljenis,
             'jenispelayanan' => $pelayanan,
             'pemakaianbuku' => $pemakaianbuku,
             'ttd'     => $ttd,
