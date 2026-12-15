@@ -24,7 +24,7 @@
             <th scope="col">RUSAK</th>
             <th scope="col">HILANG</th>
         </tr>
-        @php $i=1; $baru=0; $perpanjangan=0; $rusak=0; $hilang=0; dd($data) @endphp
+        @php $i=1; $baru=0; $perpanjangan=0; $rusak=0; $hilang=0;  @endphp
         @foreach ($data as $data) 
         <tr>
             <th scope="row">{{ $i }}</th>
