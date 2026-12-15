@@ -41,10 +41,10 @@ class KendaraanExport implements FromView
         $tidaklulus = Pendaftaran::leftJoin('laikjalan', 'laikjalan.pendaftaran_id', '=', 'pendaftarans.id')->where('tglpendaftaran', $this->tgl)->whereIn('kodepenerbitans_id', ['1', '2','3','4', '5', '6'])->where('statuslulusuji', '0')->count();
 
         $pemakaianbuku = array(
-            'baru'   => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $this->tgl)->whereIn('kodepenerbitans_id', ['1', '2', '5', '6'])->where('rfid_tid', '!=','')->count(),
-            'perpanjangan'   => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $this->tgl)->where('kodepenerbitans_id', '2')->where('rfid_tid','')->count(),
-            'rusak'  => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $this->tgl)->where('kodepenerbitans_id', '3')->where('rfid_tid', '!=','')->count(),
-            'hilang' => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $this->tgl)->where('kodepenerbitans_id', '4')->where('rfid_tid', '!=','')->count(),
+            'baru'   => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $this->tgl)->whereIn('kodepenerbitans_id', ['1', '2', '5', '6'])->where('nokendalikartu', '!=','')->count(),
+            'perpanjangan'   => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $this->tgl)->where('kodepenerbitans_id', '2')->where('nokendalikartu','')->count(),
+            'rusak'  => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $this->tgl)->where('kodepenerbitans_id', '3')->where('nokendalikartu', '!=','')->count(),
+            'hilang' => Pendaftaran::leftJoin('datapengujian', 'datapengujian.idx', '=', 'pendaftarans.idx')->where('tglpendaftaran', $this->tgl)->where('kodepenerbitans_id', '4')->where('nokendalikartu', '!=','')->count(),
         );
 
         // $jeniskendaraan = Jenis::all();
