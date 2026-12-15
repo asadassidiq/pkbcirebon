@@ -141,7 +141,7 @@
 <div class="content">
 
     @php
-        dd($jenis);
+        dd($jenis['mobil10']);
     @endphp
     <table class="table table-bordered table-auto-fit">
         <thead>
