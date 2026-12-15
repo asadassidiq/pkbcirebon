@@ -574,7 +574,6 @@ export default new Router({
       redirect: "/404",
     },
     {
-      // the 404 route, when none of the above matches
       path: "/404",
       name: "404",
       component: () => import("@/view/pages/error/Error-1.vue"),
