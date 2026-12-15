@@ -139,6 +139,10 @@
         <h3 style="margin:1;padding:1">{{ $tglprint }}</h3>
 </header>
 <div class="content">
+
+    @php
+        dd($jenis->mobil10);
+    @endphp
     <table class="table table-bordered table-auto-fit">
         <thead>
             <tr>
@@ -211,9 +215,6 @@
         <h3 style="margin:1;padding:1">DATA ADMINISTRASI</h3>
         <h3 style="margin:1;padding:1">{{ $tglprint }}</h3>
     </div> --}}
-    @php
-        dd($jenis);
-    @endphp
     <table style="width: 100%">
         <tr>
             <td style="width: 45%;vertical-align: top">
