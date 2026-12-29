@@ -456,6 +456,7 @@ class PengujianRepository
                 // ->where('pendaftarans.posisi', '>=', 1)
                 // ->where('pendaftarans.posisi', '<=', 4)
                 ->whereNull($name)
+                ->where('pendaftarans.kodepenerbitans_id', '<=','8')
                 ->where('pendaftarans.tglpendaftaran', request()->t)
                 ->orderBy('pendaftarans.noantrian', 'DESC');
         }
