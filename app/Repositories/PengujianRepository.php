@@ -453,8 +453,8 @@ class PengujianRepository
                 ->select('pendaftarans.noantrian', 'pendaftarans.uuid', 'kodepenerbitans.keterangan', 'identitaskendaraans.nouji', 'identitaskendaraans.noregistrasikendaraan')
                 ->join('identitaskendaraans', 'pendaftarans.identitaskendaraan_id', '=', 'identitaskendaraans.id')
                 ->join('kodepenerbitans', 'pendaftarans.kodepenerbitans_id', '=', 'kodepenerbitans.id')
-                ->where('pendaftarans.posisi', '>=', 1)
-                ->where('pendaftarans.posisi', '<=', 4)
+                // ->where('pendaftarans.posisi', '>=', 1)
+                // ->where('pendaftarans.posisi', '<=', 4)
                 ->whereNull($name)
                 ->where('pendaftarans.tglpendaftaran', request()->t)
                 ->orderBy('pendaftarans.noantrian', 'DESC');
