@@ -102,6 +102,9 @@ class KuotaRepository
         $next_year = strtotime($year);
         $current_time = time();
         $datenow = date('Y-m-d');
+        if(date('m') == '12'){
+            $year = (date('Y') + 1) . '-12-31';
+        }
         $check = $this->model->where('tanggal', $datenow)->first();
         // $data = false;
         while ($current_time < $next_year) {
