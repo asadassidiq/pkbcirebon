@@ -102,13 +102,13 @@ class KuotaRepository
         if(date('m') == '12'){
             $year = (date('Y') + 1) . '-12-31';
         }
+
         $next_year = strtotime($year);
         $current_time = time();
         $datenow = date('Y-m-d');
         
         $check = $this->model->where('tanggal', $datenow)->first();
-        // $data = false;
-        
+
         $request->kuotasiangjumat = $request->kuotasiangjumat ?? 50;
         $request->kuotasiangnormal = $request->kuotasiangnormal ?? 50;
         
