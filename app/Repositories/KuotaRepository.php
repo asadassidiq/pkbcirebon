@@ -108,6 +108,10 @@ class KuotaRepository
         
         $check = $this->model->where('tanggal', $datenow)->first();
         // $data = false;
+        
+        $request->kuotasiangjumat = $request->kuotasiangjumat ?? 50;
+        $request->kuotasiangnormal = $request->kuotasiangnormal ?? 50;
+        
         while ($current_time < $next_year) {
             $current_time = strtotime('+1 day', $current_time);
             $day = date('D', $current_time);
