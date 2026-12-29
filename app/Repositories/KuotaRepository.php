@@ -99,18 +99,18 @@ class KuotaRepository
     public function storeKuota($request)
     {
         $year = date('Y') . '-12-31';
-        if(date('m') == '12'){
+        $date_now = date('m');
+        if($date_now == '12'){
             $year = (date('Y') + 1) . '-12-31';
         }
-
+        // $year = '2026-12-31';
         $next_year = strtotime($year);
         $current_time = time();
         $datenow = date('Y-m-d');
-        
         $check = $this->model->where('tanggal', $datenow)->first();
-
-        $request->kuotasiangjumat = $request->kuotasiangjumat ?? 50;
-        $request->kuotasiangnormal = $request->kuotasiangnormal ?? 50;
+        // $data = false;
+        $request->kuotasiangnormal = $request->kuotasiangnormal ?? 0;
+        $request->kuotasiangjumat = $request->kuotasiangjumat ?? 0;
         
         while ($current_time < $next_year) {
             $current_time = strtotime('+1 day', $current_time);
@@ -154,11 +154,21 @@ class KuotaRepository
                         $tersediapagi = $request->kuotapagijumat;
                         $tersediasiang = $request->kuotasiangjumat;
                     }
-                    $data->kuotapagi = $request->kuotapagijumat;
-                    $data->kuotasiang = $request->kuotasiangjumat;
-                    $data->tersediapagi = $tersediapagi;
-                    $data->tersediasiang = $tersediasiang;
-                    $data->save();
+                    if ($data) {
+                        $data->kuotapagi = $request->kuotapagijumat;
+                        $data->kuotasiang = $request->kuotasiangjumat;
+                        $data->tersediapagi = $tersediapagi;
+                        $data->tersediasiang = $tersediasiang;
+                        $data->save();
+                    }else{
+                        $data = $this->model->create([
+                            'tanggal'       => date('Y-m-d', $current_time),
+                            'kuotapagi'         => $request->kuotapagijumat,
+                            'kuotasiang'         => $request->kuotasiangjumat,
+                            'tersediapagi'      => $request->kuotapagijumat,
+                            'tersediasiang'      => $request->kuotasiangjumat,
+                        ]);
+                    }
                 } else {
                     $data = $this->model->create([
                         'tanggal'       => date('Y-m-d', $current_time),
@@ -186,11 +196,22 @@ class KuotaRepository
                         $tersediapagi = $request->kuotapaginormal;
                         $tersediasiang = $request->kuotasiangnormal;
                     }
-                    $data->kuotapagi = $request->kuotapaginormal;
-                    $data->kuotasiang = $request->kuotasiangnormal;
-                    $data->tersediapagi = $tersediapagi;
-                    $data->tersediasiang = $tersediasiang;
-                    $data->save();
+
+                    if ($data) {
+                        $data->kuotapagi = $request->kuotapagijumat;
+                        $data->kuotasiang = $request->kuotasiangjumat;
+                        $data->tersediapagi = $tersediapagi;
+                        $data->tersediasiang = $tersediasiang;
+                        $data->save();
+                    }else{
+                        $data = $this->model->create([
+                            'tanggal'       => date('Y-m-d', $current_time),
+                            'kuotapagi'         => $request->kuotapagijumat,
+                            'kuotasiang'         => $request->kuotasiangjumat,
+                            'tersediapagi'      => $tersediapagi,
+                            'tersediasiang'      => $tersediasiang,
+                        ]);
+                    }
                 } else {
                     $data = $this->model->create([
                         'tanggal'       => date('Y-m-d', $current_time),
