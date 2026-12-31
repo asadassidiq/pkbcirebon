@@ -43,7 +43,7 @@ class UserOnlineRepository
 
     public function getDatakendaraanOnline(string $id)
     {
-        $search = str_replace("/", "", request()->q);
+        $search = str_replace("/", "", request()->s);
         $user = $this->model->where('uuid', $id)->first();
         if($user->tipe_akun == 'perseorangan') {
             $data = $this->model->select('users_pkb.uuid','bookings.nomor_uji as nouji', 'bookings.nomor_polisi as noregistrasikendaraan','identitaskendaraans.tglberlakuuji')->leftJoin('bookings', 'bookings.user_id', '=', 'users_pkb.id')->leftjoin('identitaskendaraans', 'identitaskendaraans.nouji', '=', 'bookings.nomor_uji')->where('users_pkb.id', $user->id);
