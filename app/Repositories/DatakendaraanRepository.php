@@ -219,7 +219,6 @@ class DatakendaraanRepository
   {
     $identitaskendaraan = Identitaskendaraan::where('uuid', $id)->first();
     if ($identitaskendaraan) {
-      dd($identitaskendaraan);
       $data = $this->model2->select(
         'pendaftarans.uuid',
         'kodepenerbitans.keterangan',
