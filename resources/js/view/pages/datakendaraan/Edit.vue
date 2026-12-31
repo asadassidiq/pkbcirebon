@@ -779,7 +779,7 @@
                               <!-- ROW DROPDOWN -->
                               <tr v-if="selectedUuid">
                                 <td colspan="8" class="p-0" v-if="selectedJenisuji == 'Mutasi Keluar' || selectedJenisuji == 'Numpang Uji Keluar'">
-                                  <iframe :src="`/cetak/${riwayatuji.uuid}/surat`" width="100%" height="500"
+                                  <iframe :src="`/cetak/${selectedUuid}/surat`" width="100%" height="500"
                                     style="border: none;"></iframe>
                                 </td>
                                 <td v-else>
