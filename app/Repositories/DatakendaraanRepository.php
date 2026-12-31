@@ -217,8 +217,9 @@ class DatakendaraanRepository
 
   public function riwayatUji($id)
   {
-    $identitaskendaraan = Identitaskendaraan::where('uuida', $id)->first();
+    $identitaskendaraan = Identitaskendaraan::where('uuid', $id)->first();
     if ($identitaskendaraan) {
+      dd($identitaskendaraan);
       $data = $this->model2->select(
         'pendaftarans.uuid',
         'kodepenerbitans.keterangan',
@@ -227,11 +228,13 @@ class DatakendaraanRepository
         'pendaftarans.pos2',
         'pendaftarans.pos3',
         'pendaftarans.posverif',
+        'persuratan.*',
         // 'pendaftarans.posverif2',
         'laikjalan.*'
       )
-        ->join('kodepenerbitans', 'pendaftarans.kodepenerbitans_id', '=', 'kodepenerbitans.id')
-        ->join('laikjalan', 'laikjalan.pendaftaran_id', 'pendaftarans.id')
+        ->leftjoin('kodepenerbitans', 'pendaftarans.kodepenerbitans_id', '=', 'kodepenerbitans.id')
+        ->leftjoin('laikjalan', 'laikjalan.pendaftaran_id', 'pendaftarans.id')
+        ->leftjoin('persuratan', 'persuratan.pendaftaran_id', 'pendaftarans.id')
         ->where('identitaskendaraan_id', $identitaskendaraan->id)
         ->orderBy('pendaftarans.tglpendaftaran', 'ASC')
         ->limit(10)
