@@ -778,7 +778,7 @@
                               </tr>
                               <!-- ROW DROPDOWN -->
                               <tr v-if="selectedUuid">
-                                <td colspan="8" class="p-0" v-if="selectedJenisuji == 'Mutasi Keluar' || selectedJenisuji == 'Numpang Uji Keluar'">
+                                <td colspan="10" class="p-0" v-if="selectedJenisuji == 'Mutasi Keluar' || selectedJenisuji == 'Numpang Uji Keluar'">
                                   <iframe :src="`/cetak/${selectedUuid}/surat`" style="display: block; width: 100%; min-width: 100%; height: 500px; border: none;"></iframe>
                                 </td>
                                 <td v-else>
