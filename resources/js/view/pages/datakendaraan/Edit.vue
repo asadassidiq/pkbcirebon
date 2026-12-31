@@ -711,8 +711,8 @@
                                 <th>POS 2</th>
                                 <th>POS 3</th>
                                 <th>Verif 1</th>
-                                <!-- <th>Verif 2</th> -->
-                                <th>Modify</th>
+                                <th>Asal</th>
+                                <th>Tujuan</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -720,7 +720,7 @@
                                 <td>{{ formatTanggalIndo(riwayatuji.tglpendaftaran) }}</td>
                                 <td>{{ riwayatuji.keterangan }}</td>
                                 <td>
-                                  {{ formatTanggalIndonesia(riwayatuji.masaberlakuuji) }}
+                                  {{ massaBerlakuUji(riwayatuji.tglpendaftaran) }}
                                 </td>
                                 <td v-if="riwayatuji.pos1 == 0">
                                   <a href="javascript:void(0)"><i class="flaticon-circle text-danger"></i></a>
@@ -755,14 +755,20 @@
                                 <td v-else-if="riwayatuji.posverif == 1">
                                   <a href="javascript:void(0)"><i class="flaticon2-correct text-success"></i></a>
                                 </td>
-                                <td v-if="riwayatuji.posverif2 == 0">
-                                  <a href="javascript:void(0)"><i class="flaticon-circle text-danger"></i></a>
-                                </td>
-                                <!-- <td v-else-if="riwayatuji.posverif2 == 1">
-                                  <a href="javascript:void(0)"><i class="flaticon2-correct text-success"></i></a>
-                                </td> -->
                                 <td v-else>
                                   <a href="javascript:void(0)"><i class="flaticon2-line text-dark"></i></a>
+                                </td>
+                                <td v-if="riwayatuji.keterangan == 'Mutasi Masuk' || riwayatuji.keterangan == 'Numpang Uji Masuk'">
+                                  {{ riwayatuji.tujuan }}
+                                </td>
+                                <td v-else>
+                                  Kota Cirebon
+                                </td>
+                                <td v-if="riwayatuji.keterangan == 'Mutasi Keluar' || riwayatuji.keterangan == 'Numpang Uji Keluar'">
+                                  {{ riwayatuji.tujuan }}
+                                </td>
+                                <td v-else>
+                                  Kota Cirebon
                                 </td>
                                 <td>
                                   <b-button size="sm" @click="toggleDetail(riwayatuji.uuid)">
@@ -1281,7 +1287,26 @@ export default {
         month: 'long',
         year: 'numeric'
       });
-    }
+    },
+    massaBerlakuUji(tanggal) {
+      // if(!tanggal) return '';
+      const [tahun, bulan, hari] = tanggal.split('-').map(Number);
+
+      const date = new Date(tahun, bulan - 1 + 6, 1);
+      const hariTerakhir = new Date(
+          date.getFullYear(),
+          date.getMonth() + 1,
+          0
+      ).getDate();
+
+      date.setDate(Math.min(hari, hariTerakhir));
+
+      const d = String(date.getDate()).padStart(2, '0');
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const Y = date.getFullYear();
+
+      return `${d}-${m}-${Y}`;
+  }
   },
   destroyed() {
     this.CLEAR_FORM();
