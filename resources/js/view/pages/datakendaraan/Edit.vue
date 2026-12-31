@@ -1263,6 +1263,7 @@ export default {
       this.getRiwayatUji(this.$route.params.id);
     },
     formatTanggalIndonesia(str) {
+      if(!str) return '';
       const day = str.slice(0, 2);
       const month = str.slice(2, 4);
       const year = str.slice(4);
