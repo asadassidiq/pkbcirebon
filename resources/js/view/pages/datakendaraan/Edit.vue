@@ -779,12 +779,10 @@
                               <!-- ROW DROPDOWN -->
                               <tr v-if="selectedUuid">
                                 <td colspan="8" class="p-0" v-if="selectedJenisuji == 'Mutasi Keluar' || selectedJenisuji == 'Numpang Uji Keluar'">
-                                  <iframe :src="`/cetak/${selectedUuid}/surat`" width="100%" height="500"
-                                    style="border: none;"></iframe>
+                                  <iframe :src="`/cetak/${selectedUuid}/surat`" style="display: block; width: 100%; min-width: 100%; height: 500px; border: none;"></iframe>
                                 </td>
                                 <td v-else>
-                                  <iframe :src="`/cetak/${selectedUuid}/lhp`" width="100%" height="500"
-                                    style="border: none;"></iframe>
+                                  <iframe :src="`/cetak/${selectedUuid}/lhp`" style="display: block; width: 100%; min-width: 100%; height: 500px; border: none;"></iframe>
                                 </td>
                               </tr>
                             </tbody>
