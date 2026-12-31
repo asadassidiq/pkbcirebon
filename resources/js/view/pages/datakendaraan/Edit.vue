@@ -1305,11 +1305,17 @@ export default {
 
       date.setDate(Math.min(hari, hariTerakhir));
 
+      const namaBulan = [
+          'Januari', 'Februari', 'Maret', 'April',
+          'Mei', 'Juni', 'Juli', 'Agustus',
+          'September', 'Oktober', 'November', 'Desember'
+      ];
+
       const d = String(date.getDate()).padStart(2, '0');
-      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const m = namaBulan[date.getMonth()];
       const Y = date.getFullYear();
 
-      return `${d}-${m}-${Y}`;
+      return `${d} ${m} ${Y}`;
   }
   },
   destroyed() {
