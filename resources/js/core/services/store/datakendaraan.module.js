@@ -1121,7 +1121,6 @@ export const actions = {
       DatakendaraanService.getRiwayatUji(search)
         .then((response) => {
           commit("ASSING_DATAUJI", response.data.result);
-          console.log(response.data.result);
           resolve(response.data);
         })
         .catch((error) => {

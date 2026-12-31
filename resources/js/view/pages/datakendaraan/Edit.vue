@@ -771,7 +771,7 @@
                                   Kota Cirebon
                                 </td>
                                 <td>
-                                  <b-button size="sm" @click="toggleDetail(riwayatuji.uuid, riwayatuji.jenis_uji)">
+                                  <b-button size="sm" @click="toggleDetail(riwayatuji.uuid, riwayatuji.keterangan)">
                                     Detail
                                   </b-button>
                                 </td>
@@ -1270,7 +1270,6 @@ export default {
     toggleDetail(uuid,jenisUji) {
       this.selectedUuid = this.selectedUuid === uuid ? null : uuid;
       this.selectedJenisuji = jenisUji;
-      console.log(this.selectedJenisuji);
     },
     relodaRiwayatUji() {
       this.getRiwayatUji(this.$route.params.id);
