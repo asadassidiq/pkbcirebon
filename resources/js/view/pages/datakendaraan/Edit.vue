@@ -778,7 +778,11 @@
                               </tr>
                               <!-- ROW DROPDOWN -->
                               <tr v-if="selectedUuid">
-                                <td colspan="8" class="p-0">
+                                <td colspan="8" class="p-0" v-if="riwayatuji.keterangan == 'Mutasi Keluar' || riwayatuji.keterangan == 'Numpang Uji Keluar'">
+                                  <iframe :src="`/cetak/${riwayatuji.uuid}/surat`" width="100%" height="500"
+                                    style="border: none;"></iframe>
+                                </td>
+                                <td v-else>
                                   <iframe :src="`/cetak/${selectedUuid}/lhp`" width="100%" height="500"
                                     style="border: none;"></iframe>
                                 </td>
