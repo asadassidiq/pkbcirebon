@@ -217,7 +217,7 @@ class DatakendaraanRepository
 
   public function riwayatUji($id)
   {
-    $identitaskendaraan = Identitaskendaraan::where('uuid', $id)->first();
+    $identitaskendaraan = Identitaskendaraan::where('uuida', $id)->first();
     if ($identitaskendaraan) {
       $data = $this->model2->select(
         'pendaftarans.uuid',
