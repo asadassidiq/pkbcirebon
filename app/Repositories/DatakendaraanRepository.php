@@ -236,7 +236,7 @@ class DatakendaraanRepository
         ->leftjoin('persuratan', 'persuratan.pendaftaran_id', 'pendaftarans.id')
         ->where('identitaskendaraan_id', $identitaskendaraan->id)
         ->orderBy('pendaftarans.tglpendaftaran', 'ASC')
-        ->limit(10)
+        // ->limit(10)
         ->get();
       return $data;
     }
