@@ -1270,6 +1270,7 @@ export default {
     toggleDetail(uuid,jenisUji) {
       this.selectedUuid = this.selectedUuid === uuid ? null : uuid;
       this.selectedJenisuji = jenisUji;
+      console.log(this.selectedJenisuji);
     },
     relodaRiwayatUji() {
       this.getRiwayatUji(this.$route.params.id);
