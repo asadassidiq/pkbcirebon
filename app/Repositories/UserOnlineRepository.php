@@ -73,7 +73,7 @@ class UserOnlineRepository
             }
         }
         $checkDoubleNoregistrasikendaraan = $this->model1->where('user_id', $data['user_id'])->where('noregistrasikendaraan', $data['noregistrasikendaraan'])->first();
-        if ($checkDoubleNoregistrasikendaraan) {
+        if ($checkDoubleNoregistrasikendaraan && $data['noregistrasikendaraan'] != '') {
             return 'Data dengan nomor registrasi kendaraan tersebut sudah ada.';
         }
         return $this->model1->create($data);
