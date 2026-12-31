@@ -771,14 +771,14 @@
                                   Kota Cirebon
                                 </td>
                                 <td>
-                                  <b-button size="sm" @click="toggleDetail(riwayatuji.uuid)">
+                                  <b-button size="sm" @click="toggleDetail(riwayatuji.uuid, riwayatuji.jenis_uji)">
                                     Detail
                                   </b-button>
                                 </td>
                               </tr>
                               <!-- ROW DROPDOWN -->
                               <tr v-if="selectedUuid">
-                                <td colspan="8" class="p-0" v-if="riwayatuji.keterangan == 'Mutasi Keluar' || riwayatuji.keterangan == 'Numpang Uji Keluar'">
+                                <td colspan="8" class="p-0" v-if="selectedJenisuji == 'Mutasi Keluar' || selectedJenisuji == 'Numpang Uji Keluar'">
                                   <iframe :src="`/cetak/${riwayatuji.uuid}/surat`" width="100%" height="500"
                                     style="border: none;"></iframe>
                                 </td>
@@ -1059,6 +1059,7 @@ export default {
       isActive: true,
       isActiveRiwayat: false,
       selectedUuid: null,
+      selectedJenisuji: null,
     };
   },
   name: "Wizard-1",
@@ -1266,8 +1267,9 @@ export default {
         this.datakendaraan[field] = '';
       }
     },
-    toggleDetail(uuid) {
+    toggleDetail(uuid,jenisUji) {
       this.selectedUuid = this.selectedUuid === uuid ? null : uuid;
+      this.selectedJenisuji = jenisUji;
     },
     relodaRiwayatUji() {
       this.getRiwayatUji(this.$route.params.id);
